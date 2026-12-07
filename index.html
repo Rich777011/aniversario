@@ -9,16 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #120c14;
-      --surface: #1d1320;
-      --surface-2: #281a2c;
-      --border: rgba(255, 214, 229, 0.14);
-      --text: #fff7fa;
-      --muted: #d6bec8;
-      --accent: #ff7aa2;
-      --accent-2: #ffb3c6;
-      --success: #7ee787;
-      --error: #ff6b8b;
+      --bg: #120608;
+      --surface: #1e0b0f;
+      --surface-2: #2b1016;
+      --border: rgba(255, 110, 130, 0.18);
+      --text: #fff5f6;
+      --muted: #d8b4ba;
+      --accent: #e62e45;
+      --accent-2: #ff6b7d;
+      --error: #ff4d63;
     }
 
     * {
@@ -27,12 +26,19 @@
       padding: 0;
     }
 
-    body {
+    html, body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
+    }
+
+    /* Bloqueia a rolagem normal quando o site principal estiver aberto */
+    body.locked-scroll {
+      overflow: hidden;
+      height: 100vh;
+      touch-action: none;
     }
 
     /* TELA DE BLOQUEIO / CONTAGEM REGRESSIVA */
@@ -42,7 +48,7 @@
       align-items: center;
       justify-content: center;
       padding: 24px 18px;
-      background: radial-gradient(circle at top, rgba(255, 122, 162, 0.14), transparent 55%), var(--bg);
+      background: radial-gradient(circle at top, rgba(230, 46, 69, 0.2), transparent 55%), var(--bg);
     }
 
     .lock-box {
@@ -53,7 +59,7 @@
       border-radius: 24px;
       padding: 32px 22px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
 
     .lock-label {
@@ -133,8 +139,8 @@
       padding: 14px 18px;
       border: none;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), #e05780);
-      color: #160910;
+      background: linear-gradient(135deg, var(--accent), #a61427);
+      color: #ffffff;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
       font-size: 0.98rem;
@@ -157,17 +163,106 @@
       margin-top: 6px;
     }
 
+    /* ==========================================
+       CORDINHA NO CANTO SUPERIOR DIREITO
+       ========================================== */
+    #rope-widget {
+      position: fixed;
+      top: 0;
+      right: 18px;
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .rope-anchor {
+      width: 18px;
+      height: 10px;
+      background: #4a151d;
+      border: 1px solid rgba(255, 107, 125, 0.4);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    .rope-cord {
+      width: 6px;
+      height: 75px; /* Altura inicial da corda */
+      background: repeating-linear-gradient(
+        45deg,
+        #c89b6e,
+        #c89b6e 4px,
+        #9e7247 4px,
+        #9e7247 8px
+      );
+      border-radius: 3px;
+      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .rope-handle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ff5c70, #990f22);
+      border: 3px solid #ffd1d7;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), 0 0 14px rgba(230, 46, 69, 0.45);
+      cursor: grab;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: -2px;
+      position: relative;
+      transition: transform 0.1s ease;
+    }
+
+    .rope-handle:active {
+      cursor: grabbing;
+      transform: scale(1.08);
+    }
+
+    .rope-handle::after {
+      content: "↕";
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .rope-tip {
+      margin-top: 8px;
+      background: rgba(30, 11, 15, 0.92);
+      border: 1px solid rgba(255, 107, 125, 0.35);
+      color: #ffd6dc;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+      pointer-events: none;
+    }
+
     /* SITE PRINCIPAL */
     #main-site {
       display: none;
-      padding-bottom: 80px;
-      background: radial-gradient(circle at 50% 0%, rgba(255, 122, 162, 0.12), transparent 45%), var(--bg);
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, rgba(230, 46, 69, 0.16), transparent 45%), var(--bg);
+    }
+
+    #scroll-content {
+      will-change: transform;
+      padding-bottom: 120px;
     }
 
     .container {
       max-width: 680px;
       margin: 0 auto;
-      padding: 48px 20px;
+      padding: 56px 56px 48px 20px; /* Espaço extra à direita para não bater na corda */
     }
 
     .hero-letter {
@@ -177,7 +272,7 @@
       padding: 36px 24px;
       margin-bottom: 52px;
       text-align: center;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
     .hero-text {
@@ -219,7 +314,7 @@
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      color: var(--accent);
+      color: var(--accent-2);
       font-weight: 700;
       margin-bottom: 6px;
     }
@@ -254,8 +349,8 @@
     }
 
     .option-btn.selected {
-      background: rgba(255, 122, 162, 0.2);
-      border-color: var(--accent);
+      background: rgba(230, 46, 69, 0.25);
+      border-color: var(--accent-2);
       font-weight: 600;
     }
 
@@ -273,7 +368,7 @@
     /* 6 BILHETES COM 3 TOQUES PARA DESAMASSAR */
     .notes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 20px;
     }
 
@@ -308,11 +403,11 @@
 
     /* ESTÁGIO 0: Totalmente amassado igual bola de papel */
     .note-card.crumple-0 {
-      color: #2b1d24;
+      color: #2c1216;
       background:
         linear-gradient(125deg, rgba(0, 0, 0, 0.38) 0%, transparent 22%, rgba(255, 255, 255, 0.45) 35%, rgba(0, 0, 0, 0.32) 48%, transparent 62%, rgba(255, 255, 255, 0.35) 78%, rgba(0, 0, 0, 0.4) 100%),
         linear-gradient(40deg, rgba(0, 0, 0, 0.32) 0%, rgba(255, 255, 255, 0.4) 28%, rgba(0, 0, 0, 0.28) 54%, rgba(255, 255, 255, 0.3) 80%, rgba(0, 0, 0, 0.35) 100%),
-        radial-gradient(circle at 30% 30%, #fff4f7, #d8bcc6 65%, #b3929f 100%);
+        radial-gradient(circle at 30% 30%, #fff2f4, #dab6bc 65%, #b58b92 100%);
       clip-path: polygon(
         14% 4%, 36% 11%, 57% 2%, 81% 9%, 96% 24%,
         91% 48%, 98% 72%, 84% 93%, 62% 88%, 39% 97%,
@@ -323,13 +418,13 @@
       filter: contrast(1.15);
     }
 
-    /* ESTÁGIO 1: 1º toque - Começando a abrir, ainda bem vincado */
+    /* ESTÁGIO 1: 1º toque */
     .note-card.crumple-1 {
-      color: #2b1d24;
+      color: #2c1216;
       background:
         linear-gradient(132deg, rgba(0, 0, 0, 0.24) 0%, transparent 28%, rgba(255, 255, 255, 0.35) 44%, rgba(0, 0, 0, 0.2) 60%, transparent 78%, rgba(0, 0, 0, 0.22) 100%),
         linear-gradient(35deg, rgba(0, 0, 0, 0.18) 0%, rgba(255, 255, 255, 0.28) 38%, rgba(0, 0, 0, 0.16) 72%, transparent 100%),
-        radial-gradient(circle at 40% 35%, #fff7fa, #e6ced6 75%, #cfaeb9 100%);
+        radial-gradient(circle at 40% 35%, #fff5f7, #e8c8ce 75%, #d1a5ad 100%);
       clip-path: polygon(
         6% 2%, 34% 6%, 64% 1%, 94% 5%, 98% 34%,
         95% 66%, 97% 95%, 68% 93%, 35% 98%, 5% 94%,
@@ -339,13 +434,13 @@
       box-shadow: 0 14px 25px rgba(0, 0, 0, 0.5);
     }
 
-    /* ESTÁGIO 2: 2º toque - Quase aberto, poucos vincos leves */
+    /* ESTÁGIO 2: 2º toque */
     .note-card.crumple-2 {
-      color: #2b1d24;
+      color: #2c1216;
       background:
         linear-gradient(140deg, rgba(0, 0, 0, 0.1) 0%, transparent 35%, rgba(255, 255, 255, 0.25) 52%, rgba(0, 0, 0, 0.08) 70%, transparent 100%),
         linear-gradient(25deg, rgba(0, 0, 0, 0.08) 0%, transparent 50%, rgba(0, 0, 0, 0.07) 100%),
-        linear-gradient(180deg, #fff8fa 0%, #f3dfe6 100%);
+        linear-gradient(180deg, #fff7f8 0%, #f5dce0 100%);
       clip-path: polygon(
         2% 1%, 50% 2%, 98% 1%, 99% 50%,
         98% 99%, 50% 98%, 2% 99%, 1% 50%
@@ -354,21 +449,21 @@
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
     }
 
-    /* ESTÁGIO 3: 3º toque - Totalmente liso e aberto para leitura */
+    /* ESTÁGIO 3: 3º toque - Totalmente liso */
     .note-card.crumple-3 {
-      color: #23141c;
-      background: linear-gradient(180deg, #fffafc 0%, #fceef3 100%);
+      color: #240d11;
+      background: linear-gradient(180deg, #fff9fa 0%, #fdebec 100%);
       clip-path: polygon(
         0% 0%, 50% 0%, 100% 0%, 100% 50%,
         100% 100%, 50% 100%, 0% 100%, 0% 50%
       );
       border-radius: 18px;
       transform: scale(1) rotate(0deg);
-      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.45);
       align-items: flex-start;
       text-align: left;
       justify-content: flex-start;
-      border: 1px solid rgba(255, 179, 198, 0.6);
+      border: 1px solid rgba(255, 107, 125, 0.55);
     }
 
     .note-card:active {
@@ -379,7 +474,7 @@
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      color: #a83256;
+      color: #b5192e;
       font-weight: 800;
       margin-bottom: 6px;
     }
@@ -387,7 +482,7 @@
     .note-status-text {
       font-size: 0.92rem;
       font-weight: 700;
-      color: #3a222d;
+      color: #3d181e;
       line-height: 1.35;
     }
 
@@ -401,19 +496,19 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: rgba(58, 34, 45, 0.25);
+      background: rgba(61, 24, 30, 0.25);
       transition: background 0.25s ease, transform 0.25s ease;
     }
 
     .note-dot.active {
-      background: #d94673;
+      background: #d91e38;
       transform: scale(1.2);
     }
 
     .note-open-text {
       display: none;
       font-size: 0.96rem;
-      color: #23141c;
+      color: #240d11;
       line-height: 1.6;
       white-space: pre-line;
       margin-top: 4px;
@@ -440,7 +535,7 @@
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 32px 24px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
     .final-text {
@@ -490,45 +585,55 @@
     </div>
   </section>
 
+  <!-- CORDINHA DE ROLAGEM NO CANTO SUPERIOR DIREITO -->
+  <div id="rope-widget" aria-label="Puxe a corda para subir a página">
+    <div class="rope-anchor"></div>
+    <div class="rope-cord" id="rope-cord"></div>
+    <div class="rope-handle" id="rope-handle" title="Arraste para baixo para subir a tela"></div>
+    <div class="rope-tip" id="rope-tip">Puxe a corda ↓</div>
+  </div>
+
   <!-- SITE COMPLETO -->
   <main id="main-site">
-    <div class="container">
+    <div id="scroll-content">
+      <div class="container">
 
-      <!-- TEXTO DE ABERTURA -->
-      <section class="hero-letter">
-        <p class="hero-text">
-          FELIZ ANIVERSÁRIO MEU AMORR!!! hoje é seu dia, o dia em que nasceu a menina mais importante do mundo para mim, desde que te conheci tudo é mais feliz e leve , você é a melhor coisa que já me aconteceu. Espero que eu possa fazer esse dia um pouquinhoo melhor para você.
-        </p>
-      </section>
+        <!-- TEXTO DE ABERTURA -->
+        <section class="hero-letter">
+          <p class="hero-text">
+            FELIZ ANIVERSÁRIO MEU AMORR!!! hoje é seu dia, o dia em que nasceu a menina mais importante do mundo para mim, desde que te conheci tudo é mais feliz e leve , você é a melhor coisa que já me aconteceu. Espero que eu possa fazer esse dia um pouquinhoo melhor para você.
+          </p>
+        </section>
 
-      <!-- QUIZ DE 5 PERGUNTAS -->
-      <section class="section-block" id="quiz-section">
-        <h2 class="section-heading">Quiz</h2>
-        <p class="section-sub">5 perguntas (você pode editar as perguntas e opções depois).</p>
+        <!-- QUIZ DE 5 PERGUNTAS -->
+        <section class="section-block" id="quiz-section">
+          <h2 class="section-heading">Quiz</h2>
+          <p class="section-sub">5 perguntas (você pode editar as perguntas e opções depois).</p>
 
-        <div id="quiz-container"></div>
+          <div id="quiz-container"></div>
 
-        <button type="button" class="btn" id="finish-quiz-btn" style="margin-top: 8px;">
-          Ver resultado do quiz
-        </button>
-        <div class="quiz-result" id="quiz-result"></div>
-      </section>
+          <button type="button" class="btn" id="finish-quiz-btn" style="margin-top: 8px;">
+            Ver resultado do quiz
+          </button>
+          <div class="quiz-result" id="quiz-result"></div>
+        </section>
 
-      <!-- 6 BILHETES / CARTÃOZINHOS -->
-      <section class="section-block" id="notes-section">
-        <h2 class="section-heading">Bilhetes</h2>
-        <p class="section-sub">Toque 3 vezes em cada papel amassado para ir desamassando até conseguir ler.</p>
+        <!-- 6 BILHETES / CARTÃOZINHOS -->
+        <section class="section-block" id="notes-section">
+          <h2 class="section-heading">Bilhetes</h2>
+          <p class="section-sub">Toque 3 vezes em cada papel amassado para ir desamassando até conseguir ler.</p>
 
-        <div class="notes-grid" id="notes-grid"></div>
-      </section>
+          <div class="notes-grid" id="notes-grid"></div>
+        </section>
 
-      <!-- SEGUNDO TEXTO -->
-      <section class="final-letter">
-        <p class="final-text">
-          Sophie, fico muito feliz de ter conhecido você e poder celebrar esse dia tão importante... Esse ano ganhei você! o maior presente que eu poderia receber. Você é minha melhor amiga, meu porto seguro, minha confidente.. vc é meu tudo, é uma pessoa que transforma tudo a sua volta em amor e alegria, acho muito difícil colocar em palavras o tanto que vc significa pra mim. Você é a parte mais bonita do meu dia, como ja te falei com vc sinto tudo mais leve, estar ao seu lado me traz uma paz enorme que não consigo em nenhuma outra pessoa. Quero poder te fazer mais feliz todos os dias do ano, mas hoje só quero te agradecer por ser quem você é, essa menina com tanto amor e felicidade que transborda, linda por dentro e por fora carinhosa.. bom se eu escrever tudo que você é esse texto aqui n vai ter fim kk. Que vc realize todos seu sonhos e objetivos, espero que seja cheio de conquistas, momentos felizes, risadas, e muito amor.. isso eu prometo nunca deixar te faltar assim como com vc nunca me faltou, feliz aniversário meu amorzao. Te amo para sempre!
-        </p>
-      </section>
+        <!-- SEGUNDO TEXTO -->
+        <section class="final-letter">
+          <p class="final-text">
+            Sophie, fico muito feliz de ter conhecido você e poder celebrar esse dia tão importante... Esse ano ganhei você! o maior presente que eu poderia receber. Você é minha melhor amiga, meu porto seguro, minha confidente.. vc é meu tudo, é uma pessoa que transforma tudo a sua volta em amor e alegria, acho muito difícil colocar em palavras o tanto que vc significa pra mim. Você é a parte mais bonita do meu dia, como ja te falei com vc sinto tudo mais leve, estar ao seu lado me traz uma paz enorme que não consigo em nenhuma outra pessoa. Quero poder te fazer mais feliz todos os dias do ano, mas hoje só quero te agradecer por ser quem você é, essa menina com tanto amor e felicidade que transborda, linda por dentro e por fora carinhosa.. bom se eu escrever tudo que você é esse texto aqui n vai ter fim kk. Que vc realize todos seu sonhos e objetivos, espero que seja cheio de conquistas, momentos felizes, risadas, e muito amor.. isso eu prometo nunca deixar te faltar assim como com vc nunca me faltou, feliz aniversário meu amorzao. Te amo para sempre!
+          </p>
+        </section>
 
+      </div>
     </div>
   </main>
 
@@ -539,7 +644,7 @@
     function getNextDec21() {
       const now = new Date();
       let year = now.getFullYear();
-      let target = new Date(year, 11, 21, 0, 0, 0, 0); // Mês 11 = Dezembro
+      let target = new Date(year, 11, 21, 0, 0, 0, 0);
       if (now >= target) {
         target = new Date(year + 1, 11, 21, 0, 0, 0, 0);
       }
@@ -551,13 +656,16 @@
 
     const lockScreen = document.getElementById("lock-screen");
     const mainSite = document.getElementById("main-site");
+    const ropeWidget = document.getElementById("rope-widget");
 
     function unlockSite() {
       if (isUnlocked) return;
       isUnlocked = true;
       lockScreen.style.display = "none";
       mainSite.style.display = "block";
-      window.scrollTo({ top: 0, behavior: "instant" });
+      ropeWidget.style.display = "flex";
+      document.body.classList.add("locked-scroll");
+      resetRopePosition();
     }
 
     function updateCountdown() {
@@ -606,7 +714,121 @@
     });
 
     // ==========================================
-    // 3. QUIZ DE 5 PERGUNTAS (PARA VOCÊ MONTAR DEPOIS)
+    // 3. CORDINHA NO CANTO DIREITO PARA SUBIR/DESCER A TELA
+    // ==========================================
+    const ropeCord = document.getElementById("rope-cord");
+    const ropeHandle = document.getElementById("rope-handle");
+    const ropeTip = document.getElementById("rope-tip");
+    const scrollContent = document.getElementById("scroll-content");
+
+    const MIN_CORD = 75;
+    let currentCord = MIN_CORD;
+    let isDraggingRope = false;
+    let startY = 0;
+    let startCord = MIN_CORD;
+
+    function getMaxCord() {
+      // Deixa a corda puxar até perto da parte de baixo da tela
+      return Math.max(220, window.innerHeight - 130);
+    }
+
+    function syncPageWithRope() {
+      const maxCord = getMaxCord();
+      currentCord = Math.max(MIN_CORD, Math.min(maxCord, currentCord));
+      ropeCord.style.height = currentCord + "px";
+
+      const progress = (currentCord - MIN_CORD) / (maxCord - MIN_CORD);
+      const maxScroll = Math.max(0, scrollContent.scrollHeight - window.innerHeight);
+      const translateY = -progress * maxScroll;
+
+      scrollContent.style.transform = `translateY(${translateY}px)`;
+
+      if (progress > 0.85) {
+        ropeTip.textContent = "Suba a corda ↑";
+      } else if (progress > 0.08) {
+        ropeTip.textContent = "Puxe mais ↓";
+      } else {
+        ropeTip.textContent = "Puxe a corda ↓";
+      }
+    }
+
+    function resetRopePosition() {
+      currentCord = MIN_CORD;
+      syncPageWithRope();
+    }
+
+    // Bloqueia qualquer tentativa de rolar com rodinha do mouse, teclado ou arrastar tela
+    window.addEventListener("wheel", (e) => {
+      if (isUnlocked) e.preventDefault();
+    }, { passive: false });
+
+    window.addEventListener("touchmove", (e) => {
+      if (isUnlocked && !isDraggingRope) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    window.addEventListener("keydown", (e) => {
+      if (!isUnlocked) return;
+      const blockedKeys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+      if (blockedKeys.includes(e.key) && document.activeElement.tagName !== "INPUT") {
+        e.preventDefault();
+      }
+    });
+
+    // Eventos de arrastar a cordinha (Mouse + Celular/Touch)
+    function startDrag(clientY) {
+      isDraggingRope = true;
+      startY = clientY;
+      startCord = currentCord;
+    }
+
+    function onDrag(clientY) {
+      if (!isDraggingRope) return;
+      const deltaY = clientY - startY;
+      currentCord = startCord + deltaY;
+      syncPageWithRope();
+    }
+
+    function endDrag() {
+      isDraggingRope = false;
+    }
+
+    ropeHandle.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      startDrag(e.clientY);
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (isDraggingRope) {
+        e.preventDefault();
+        onDrag(e.clientY);
+      }
+    });
+
+    window.addEventListener("mouseup", endDrag);
+
+    ropeHandle.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      if (e.touches.length > 0) {
+        startDrag(e.touches[0].clientY);
+      }
+    }, { passive: false });
+
+    window.addEventListener("touchmove", (e) => {
+      if (isDraggingRope && e.touches.length > 0) {
+        e.preventDefault();
+        onDrag(e.touches[0].clientY);
+      }
+    }, { passive: false });
+
+    window.addEventListener("touchend", endDrag);
+    window.addEventListener("resize", () => {
+      if (isUnlocked) syncPageWithRope();
+    });
+
+    // ==========================================
+    // 4. QUIZ DE 5 PERGUNTAS (PARA VOCÊ MONTAR DEPOIS)
     // ==========================================
     const quizQuestions = [
       {
@@ -682,6 +904,7 @@
 
       if (unanswered > 0) {
         resultBox.textContent = `Falta responder ${unanswered} pergunta(s).`;
+        syncPageWithRope();
         return;
       }
 
@@ -691,10 +914,11 @@
       });
 
       resultBox.textContent = `Você acertou ${score} de ${quizQuestions.length} perguntas.`;
+      syncPageWithRope();
     });
 
     // ==========================================
-    // 4. 6 BILHETES (3 TOQUES PARA DESAMASSAR)
+    // 5. 6 BILHETES (3 TOQUES PARA DESAMASSAR)
     // ==========================================
     const notesData = [
       "Texto do bilhete 1 (coloque aqui depois)",
@@ -708,7 +932,7 @@
     const notesGrid = document.getElementById("notes-grid");
 
     notesData.forEach((content, idx) => {
-      let stage = 0; // 0 = amassado, 1 = 1º toque, 2 = 2º toque, 3 = totalmente liso
+      let stage = 0;
 
       const wrapper = document.createElement("div");
       wrapper.className = "note-wrapper";
@@ -765,13 +989,16 @@
         } else {
           card.setAttribute("aria-expanded", "true");
         }
+
+        // Recalcula altura total caso o texto do bilhete mude o tamanho da página
+        setTimeout(syncPageWithRope, 50);
       }
 
       function handleTap() {
         if (stage < 3) {
           stage++;
         } else {
-          stage = 0; // Se tocar depois de aberto, amassa de novo
+          stage = 0;
         }
         updateNoteVisual();
       }
