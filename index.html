@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feliz Aniversário, Sophie ✨</title>
+  <title>Feliz Aniversário, Sophie</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0d0a1a;
-      --bg-card: rgba(255, 255, 255, 0.06);
-      --border-card: rgba(255, 255, 255, 0.12);
-      --primary: #c084fc;
-      --secondary: #f472b6;
-      --accent: #38bdf8;
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
+      --bg: #120c14;
+      --surface: #1d1320;
+      --surface-2: #281a2c;
+      --border: rgba(255, 214, 229, 0.14);
+      --text: #fff7fa;
+      --muted: #d6bec8;
+      --accent: #ff7aa2;
+      --accent-2: #ffb3c6;
+      --success: #7ee787;
+      --error: #ff6b8b;
     }
 
     * {
@@ -26,675 +28,668 @@
     }
 
     body {
-      font-family: 'Outfit', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
       min-height: 100vh;
-      overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 15% 20%, rgba(192, 132, 252, 0.18), transparent 40%),
-        radial-gradient(circle at 85% 75%, rgba(244, 114, 182, 0.18), transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08), transparent 60%);
     }
 
-    #confetti-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
+    /* TELA DE BLOQUEIO / CONTAGEM REGRESSIVA */
+    #lock-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      background: radial-gradient(circle at top, rgba(255, 122, 162, 0.14), transparent 55%), var(--bg);
+    }
+
+    .lock-box {
       width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 999;
-    }
-
-    /* Barra superior para alternar modos */
-    .mode-bar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(13, 10, 26, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-card);
-      padding: 10px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-    }
-
-    .mode-badge {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text-muted);
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 8px #4ade80;
-    }
-
-    .toggle-btn {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #0d0a1a;
-      font-weight: 700;
-      border: none;
-      padding: 6px 14px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.8rem;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .toggle-btn:hover {
-      transform: scale(1.04);
-    }
-
-    .container {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 28px 20px 60px;
-    }
-
-    /* Tela de Contagem Regressiva */
-    #countdown-view {
-      display: none;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 22px;
       text-align: center;
-      padding: 50px 10px;
-      animation: fadeIn 0.5s ease;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
-    .lock-icon {
-      font-size: 3.5rem;
-      margin-bottom: 16px;
-      display: inline-block;
-      animation: float 3s ease-in-out infinite;
+    .lock-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-2);
+      margin-bottom: 10px;
+      font-weight: 600;
     }
 
-    .countdown-grid {
+    .lock-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      line-height: 1.15;
+      margin-bottom: 24px;
+      color: var(--text);
+    }
+
+    .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin: 28px 0;
+      margin-bottom: 28px;
     }
 
-    .time-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-card);
+    .cd-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px 8px;
-      backdrop-filter: blur(10px);
+      padding: 14px 6px;
     }
 
-    .time-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.8rem;
+    .cd-num {
+      font-size: 1.7rem;
       font-weight: 700;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--accent-2);
+      font-variant-numeric: tabular-nums;
     }
 
-    .time-label {
-      font-size: 0.75rem;
-      color: var(--text-muted);
+    .cd-text {
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 1px;
-      margin-top: 4px;
-    }
-
-    /* Tela Principal (Festa) */
-    #party-view {
-      animation: fadeIn 0.6s ease;
-    }
-
-    .hero {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(192, 132, 252, 0.15);
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      color: var(--primary);
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.5rem;
-      line-height: 1.15;
-      margin-bottom: 12px;
-      background: linear-gradient(135deg, #ffffff 20%, var(--primary) 65%, var(--secondary) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      line-height: 1.5;
-    }
-
-    /* Player Estilo Música */
-    .music-card {
-      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
-      border: 1px solid var(--border-card);
-      border-radius: 20px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 28px;
-      backdrop-filter: blur(10px);
-    }
-
-    .album-art {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(244, 114, 182, 0.25);
-    }
-
-    .track-info {
-      flex: 1;
-      overflow: hidden;
-    }
-
-    .track-title {
-      font-weight: 700;
-      font-size: 1rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .track-artist {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      color: var(--muted);
       margin-top: 2px;
     }
 
-    .play-btn {
-      background: #fff;
-      color: #0d0a1a;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.2s;
-    }
-
-    .play-btn:hover {
-      transform: scale(1.05);
-    }
-
-    /* Seções */
-    .section-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.25rem;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Cards Vibe dela */
-    .vibe-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 32px;
-    }
-
-    .vibe-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: 18px;
-      padding: 16px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .vibe-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(192, 132, 252, 0.45);
-    }
-
-    .vibe-emoji {
-      font-size: 1.7rem;
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .vibe-card h3 {
-      font-size: 0.98rem;
-      margin-bottom: 4px;
-      color: #fff;
-    }
-
-    .vibe-card p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    /* Cartas da Sorte (Vales) */
-    .cards-hint {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .gift-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 32px;
-    }
-
-    .flip-card {
-      background-color: transparent;
-      height: 145px;
-      perspective: 1000px;
-      cursor: pointer;
-    }
-
-    .flip-card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      text-align: center;
-      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
-      transform-style: preserve-3d;
-    }
-
-    .flip-card.flipped .flip-card-inner {
-      transform: rotateY(180deg);
-    }
-
-    .flip-front, .flip-back {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
-      border-radius: 16px;
+    .password-area {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      border: 1px solid var(--border-card);
+      gap: 10px;
+      margin-top: 8px;
     }
 
-    .flip-front {
-      background: linear-gradient(145deg, rgba(192, 132, 252, 0.16), rgba(244, 114, 182, 0.16));
-    }
-
-    .flip-front span {
-      font-size: 2rem;
-      margin-bottom: 6px;
-    }
-
-    .flip-front p {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--primary);
-    }
-
-    .flip-back {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #0d0a1a;
-      transform: rotateY(180deg);
-      font-weight: 700;
-    }
-
-    .flip-back span {
-      font-size: 1.6rem;
-      margin-bottom: 4px;
-    }
-
-    .flip-back p {
-      font-size: 0.82rem;
-      line-height: 1.25;
-    }
-
-    /* Cartinha Final */
-    .message-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: 22px;
-      padding: 24px 20px;
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 24px;
-    }
-
-    .message-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: linear-gradient(to bottom, var(--primary), var(--secondary));
-    }
-
-    .message-box p {
-      color: var(--text-main);
-      font-size: 0.96rem;
-      line-height: 1.65;
-      margin-bottom: 14px;
-    }
-
-    .message-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    .signature {
-      margin-top: 16px;
-      font-weight: 700;
-      color: var(--secondary);
-      font-size: 0.95rem;
-    }
-
-    .celebrate-btn {
+    input[type="password"],
+    input[type="text"] {
       width: 100%;
-      padding: 15px;
-      border-radius: 16px;
-      border: none;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #0d0a1a;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1rem;
-      cursor: pointer;
-      box-shadow: 0 10px 25px rgba(192, 132, 252, 0.3);
-      transition: transform 0.2s;
+      outline: none;
+      text-align: center;
+      transition: border-color 0.2s;
     }
 
-    .celebrate-btn:active {
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #e05780);
+      color: #160910;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.95;
+    }
+
+    .btn:active {
       transform: scale(0.98);
     }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+    .error-msg {
+      min-height: 22px;
+      font-size: 0.88rem;
+      color: var(--error);
+      margin-top: 6px;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* SITE PRINCIPAL */
+    #main-site {
+      display: none;
+      padding-bottom: 80px;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 122, 162, 0.12), transparent 45%), var(--bg);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+
+    .hero-letter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px 24px;
+      margin-bottom: 52px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.75rem, 4.5vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--text);
+    }
+
+    .section-block {
+      margin-bottom: 56px;
+    }
+
+    .section-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--accent-2);
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 22px;
+    }
+
+    /* QUIZ DE 5 PERGUNTAS */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .q-number {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .q-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .options {
+      display: grid;
+      gap: 9px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent-2);
+    }
+
+    .option-btn.selected {
+      background: rgba(255, 122, 162, 0.2);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .quiz-result {
+      margin-top: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: none;
+      font-weight: 600;
+      color: var(--accent-2);
+    }
+
+    /* 6 BILHETES COM ANIMAÇÃO DE DESAMASSAR */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .note-wrapper {
+      perspective: 900px;
+    }
+
+    .note-card {
+      width: 100%;
+      min-height: 170px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background:
+        repeating-linear-gradient(
+          -35deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 2px,
+          transparent 2px,
+          transparent 9px
+        ),
+        repeating-linear-gradient(
+          42deg,
+          rgba(0, 0, 0, 0.14) 0px,
+          rgba(0, 0, 0, 0.14) 2px,
+          transparent 2px,
+          transparent 11px
+        ),
+        var(--surface-2);
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), background 0.55s ease, box-shadow 0.4s ease;
+      transform: rotate(-1.5deg) scale(0.985);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35), 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .note-card:hover {
+      transform: rotate(0deg) scale(1);
+    }
+
+    .note-card.unfolded {
+      background: var(--surface);
+      transform: rotate(0deg) scale(1);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      border-color: rgba(255, 179, 198, 0.35);
+      animation: uncrumple 0.55s ease;
+      align-items: flex-start;
+      text-align: left;
+      justify-content: flex-start;
+    }
+
+    @keyframes uncrumple {
+      0% {
+        transform: scale(0.92) rotate(-3deg);
+        filter: contrast(1.25);
+      }
+      55% {
+        transform: scale(1.03) rotate(1deg);
+        filter: contrast(1.05);
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+        filter: contrast(1);
+      }
+    }
+
+    .note-badge {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent-2);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .note-closed-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .note-open-text {
+      display: none;
+      font-size: 0.96rem;
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    .note-card.unfolded .note-closed-text {
+      display: none;
+    }
+
+    .note-card.unfolded .note-open-text {
+      display: block;
+    }
+
+    /* SEGUNDO TEXTO FINAL */
+    .final-letter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 32px 24px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .final-text {
+      font-size: 1.04rem;
+      line-height: 1.8;
+      color: var(--text);
     }
   </style>
 </head>
 <body>
 
-  <canvas id="confetti-canvas"></canvas>
+  <!-- TELA INICIAL: CONTAGEM REGRESSIVA ATÉ 21 DE DEZEMBRO + SENHA -->
+  <section id="lock-screen">
+    <div class="lock-box">
+      <div class="lock-label">Contagem Regressiva • 21 de Dezembro</div>
+      <h1 class="lock-title">Falta pouco para o dia da Sophie</h1>
 
-  <!-- Barra de controle para alternar entre antes do aniversário e no dia -->
-  <div class="mode-bar">
-    <div class="mode-badge">
-      <span class="dot" id="status-dot"></span>
-      <span id="status-text">Modo Festa Ativo</span>
-    </div>
-    <button class="toggle-btn" id="mode-toggle" onclick="toggleMode()">Ver Contagem (14 dias)</button>
-  </div>
-
-  <div class="container">
-    
-    <!-- TELA 1: CONTAGEM REGRESSIVA (14 DIAS) -->
-    <div id="countdown-view">
-      <div class="lock-icon">⏳</div>
-      <div class="pill">Em breve • Edição Especial</div>
-      <h1>Calma, Sophie...<br>ainda não chegou!</h1>
-      <p class="subtitle">Faltam exatamente 14 dias para o seu dia. Volta aqui quando o relógio zerar para desbloquear sua surpresa.</p>
-
-      <div class="countdown-grid">
-        <div class="time-box">
-          <div class="time-num" id="days">14</div>
-          <div class="time-label">Dias</div>
+      <div class="countdown" aria-label="Contagem regressiva até 21 de dezembro">
+        <div class="cd-item">
+          <div class="cd-num" id="cd-days">00</div>
+          <div class="cd-text">Dias</div>
         </div>
-        <div class="time-box">
-          <div class="time-num" id="hours">00</div>
-          <div class="time-label">Horas</div>
+        <div class="cd-item">
+          <div class="cd-num" id="cd-hours">00</div>
+          <div class="cd-text">Horas</div>
         </div>
-        <div class="time-box">
-          <div class="time-num" id="minutes">00</div>
-          <div class="time-label">Min</div>
+        <div class="cd-item">
+          <div class="cd-num" id="cd-minutes">00</div>
+          <div class="cd-text">Min</div>
         </div>
-        <div class="time-box">
-          <div class="time-num" id="seconds">00</div>
-          <div class="time-label">Seg</div>
+        <div class="cd-item">
+          <div class="cd-num" id="cd-seconds">00</div>
+          <div class="cd-text">Seg</div>
         </div>
       </div>
 
-      <p style="font-size: 0.85rem; color: var(--text-muted);">
-        (Dica: se você quiser espiar antes, clica no botão lá em cima 👀)
-      </p>
+      <form class="password-area" id="unlock-form">
+        <input
+          type="password"
+          id="password-input"
+          placeholder="digite a senha"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn">Entrar</button>
+        <div class="error-msg" id="error-msg"></div>
+      </form>
     </div>
+  </section>
 
-    <!-- TELA 2: SITE COMPLETO DE ANIVERSÁRIO -->
-    <div id="party-view">
-      <div class="hero">
-        <div class="pill">✨ Edição Limitada • 16/17 Anos</div>
-        <h1>Feliz Aniversário,<br>Sophie!</h1>
-        <p class="subtitle">Fiz esse cantinho rápido só pra não deixar seu dia passar em branco e te desejar tudo de melhor.</p>
-      </div>
+  <!-- SITE COMPLETO -->
+  <main id="main-site">
+    <div class="container">
 
-      <!-- Mini Player de Música -->
-      <div class="music-card">
-        <div class="album-art">🎧</div>
-        <div class="track-info">
-          <div class="track-title">Vibe da Sophie ✨</div>
-          <div class="track-artist">Trilha sonora do seu dia</div>
-        </div>
-        <button class="play-btn" id="play-music-btn" onclick="toggleAudio()">
-          <span id="play-icon">▶</span> <span id="play-text">Tocar som</span>
+      <!-- TEXTO DE ABERTURA -->
+      <section class="hero-letter">
+        <p class="hero-text">
+          FELIZ ANIVERSÁRIO MEU AMORR!!! hoje é seu dia, o dia em que nasceu a menina mais importante do mundo para mim, desde que te conheci tudo é mais feliz e leve , você é a melhor coisa que já me aconteceu. Espero que eu possa fazer esse dia um pouquinhoo melhor para você.
+        </p>
+      </section>
+
+      <!-- QUIZ DE 5 PERGUNTAS -->
+      <section class="section-block" id="quiz-section">
+        <h2 class="section-heading">Quiz</h2>
+        <p class="section-sub">5 perguntas (você pode editar as perguntas e opções depois).</p>
+
+        <div id="quiz-container"></div>
+
+        <button type="button" class="btn" id="finish-quiz-btn" style="margin-top: 8px;">
+          Ver resultado do quiz
         </button>
-      </div>
+        <div class="quiz-result" id="quiz-result"></div>
+      </section>
 
-      <!-- Coisas que lembram ela (sem precisar de foto) -->
-      <h2 class="section-title">⚡ Coisas que têm a sua vibe</h2>
-      <div class="vibe-grid">
-        <div class="vibe-card">
-          <span class="vibe-emoji">💬</span>
-          <h3>Resenha Boa</h3>
-          <p>O papo sempre flui fácil e o tempo passa rápido quando a gente conversa.</p>
-        </div>
-        <div class="vibe-card">
-          <span class="vibe-emoji">✨</span>
-          <h3>Energia Única</h3>
-          <p>Aquele jeito leve e engraçado que deixa qualquer rolê ou chamada muito melhor.</p>
-        </div>
-        <div class="vibe-card">
-          <span class="vibe-emoji">🎶</span>
-          <h3>Bom Gosto</h3>
-          <p>Sempre com as melhores referências, músicas e ideias aleatórias.</p>
-        </div>
-        <div class="vibe-card">
-          <span class="vibe-emoji">🌙</span>
-          <h3>Rolês & Risadas</h3>
-          <p>Ainda faltam várias histórias e fotos juntos pra colocar numa versão 2.0 desse site.</p>
-        </div>
-      </div>
+      <!-- 6 BILHETES / CARTÃOZINHOS -->
+      <section class="section-block" id="notes-section">
+        <h2 class="section-heading">Bilhetes</h2>
+        <p class="section-sub">Clique em cada cartãozinho para desamassar e ler.</p>
 
-      <!-- Cartas de Vales Interativos -->
-      <h2 class="section-title">🎁 Escolha seu presente</h2>
-      <p class="cards-hint">Toca em uma das cartas para revelar o que você ganhou (pode tirar print para cobrar depois):</p>
-      
-      <div class="gift-grid">
-        <div class="flip-card" onclick="flipCard(this)">
-          <div class="flip-card-inner">
-            <div class="flip-front">
-              <span>🃏</span>
-              <p>Carta #1</p>
-            </div>
-            <div class="flip-back">
-              <span>🍨</span>
-              <p>Vale um Açaí ou Sorvete por minha conta</p>
-            </div>
-          </div>
-        </div>
+        <div class="notes-grid" id="notes-grid"></div>
+      </section>
 
-        <div class="flip-card" onclick="flipCard(this)">
-          <div class="flip-card-inner">
-            <div class="flip-front">
-              <span>🃏</span>
-              <p>Carta #2</p>
-            </div>
-            <div class="flip-back">
-              <span>🍫</span>
-              <p>Vale o seu doce favorito quando a gente se ver</p>
-            </div>
-          </div>
-        </div>
+      <!-- SEGUNDO TEXTO -->
+      <section class="final-letter">
+        <p class="final-text">
+          Sophie, fico muito feliz de ter conhecido você e poder celebrar esse dia tão importante... Esse ano ganhei você! o maior presente que eu poderia receber. Você é minha melhor amiga, meu porto seguro, minha confidente.. vc é meu tudo, é uma pessoa que transforma tudo a sua volta em amor e alegria, acho muito difícil colocar em palavras o tanto que vc significa pra mim. Você é a parte mais bonita do meu dia, como ja te falei com vc sinto tudo mais leve, estar ao seu lado me traz uma paz enorme que não consigo em nenhuma outra pessoa. Quero poder te fazer mais feliz todos os dias do ano, mas hoje só quero te agradecer por ser quem você é, essa menina com tanto amor e felicidade que transborda, linda por dentro e por fora carinhosa.. bom se eu escrever tudo que você é esse texto aqui n vai ter fim kk. Que vc realize todos seu sonhos e objetivos, espero que seja cheio de conquistas, momentos felizes, risadas, e muito amor.. isso eu prometo nunca deixar te faltar assim como com vc nunca me faltou, feliz aniversário meu amorzao. Te amo para sempre!
+        </p>
+      </section>
 
-        <div class="flip-card" onclick="flipCard(this)">
-          <div class="flip-card-inner">
-            <div class="flip-front">
-              <span>🃏</span>
-              <p>Carta #3</p>
-            </div>
-            <div class="flip-back">
-              <span>🎬</span>
-              <p>Vale escolher o filme ou o próximo rolê</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Recado de Aniversário -->
-      <h2 class="section-title">💌 Pra você, Sophie</h2>
-      <div class="message-box">
-        <p>Parabéns pelo seu dia! Espero que esse novo ano venha cheio de coisas boas, metas batidas, risadas e momentos incríveis.</p>
-        <p>A gente ainda não tem nenhuma foto juntos pra colocar aqui (fica a meta pra resolver logo), mas eu não podia deixar passar sem fazer algo diferente pra você.</p>
-        <p>Aproveita muito o seu aniversário hoje!</p>
-        <div class="signature">— Feito especialmente pra você ✨</div>
-      </div>
-
-      <button class="celebrate-btn" onclick="launchConfetti()">🎉 Soltar mais confetes!</button>
     </div>
-
-  </div>
+  </main>
 
   <script>
-    // --- LÓGICA DE ALTERNÂNCIA DE MODO (CONTAGEM VS FESTA) ---
-    let isCountdownMode = false;
-
-    function toggleMode() {
-      isCountdownMode = !isCountdownMode;
-      const countdownView = document.getElementById('countdown-view');
-      const partyView = document.getElementById('party-view');
-      const toggleBtn = document.getElementById('mode-toggle');
-      const statusText = document.getElementById('status-text');
-      const statusDot = document.getElementById('status-dot');
-
-      if (isCountdownMode) {
-        countdownView.style.display = 'block';
-        partyView.style.display = 'none';
-        toggleBtn.textContent = 'Desbloquear Festa 🎉';
-        statusText.textContent = 'Modo Contagem (14 dias)';
-        statusDot.style.background = '#facc15';
-        statusDot.style.boxShadow = '0 0 8px #facc15';
-      } else {
-        countdownView.style.display = 'none';
-        partyView.style.display = 'block';
-        toggleBtn.textContent = 'Ver Contagem (14 dias)';
-        statusText.textContent = 'Modo Festa Ativo';
-        statusDot.style.background = '#4ade80';
-        statusDot.style.boxShadow = '0 0 8px #4ade80';
-        launchConfetti();
+    // ==========================================
+    // 1. CONTAGEM REGRESSIVA ATÉ 21 DE DEZEMBRO
+    // ==========================================
+    function getNextDec21() {
+      const now = new Date();
+      let year = now.getFullYear();
+      let target = new Date(year, 11, 21, 0, 0, 0, 0); // Mês 11 = Dezembro
+      if (now >= target) {
+        target = new Date(year + 1, 11, 21, 0, 0, 0, 0);
       }
+      return target;
     }
 
-    // --- CRONÔMETRO DE 14 DIAS ---
-    const targetDate = new Date();
-    targetDate.setDate(targetDate.getDate() + 14);
-    targetDate.setHours(0, 0, 0, 0);
+    const targetDate = getNextDec21();
+    let isUnlocked = false;
+
+    const lockScreen = document.getElementById("lock-screen");
+    const mainSite = document.getElementById("main-site");
+
+    function unlockSite() {
+      if (isUnlocked) return;
+      isUnlocked = true;
+      lockScreen.style.display = "none";
+      mainSite.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
 
     function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = targetDate - now;
+      const now = new Date();
+      const diff = targetDate - now;
 
-      if (distance <= 0) {
-        document.getElementById('days').textContent = '00';
-        document.getElementById('hours').textContent = '00';
-        document.getElementById('minutes').textContent = '00';
-        document.getElementById('seconds').textContent = '00';
+      if (diff <= 0) {
+        document.getElementById("cd-days").textContent = "00";
+        document.getElementById("cd-hours").textContent = "00";
+        document.getElementById("cd-minutes").textContent = "00";
+        document.getElementById("cd-seconds").textContent = "00";
+        unlockSite();
         return;
       }
 
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
 
-      document.getElementById('days').textContent = String(days).padStart(2, '0');
-      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, "0");
     }
 
-    setInterval(updateCountdown, 1000);
     updateCountdown();
+    setInterval(updateCountdown, 1000);
 
-    // --- VIRAR CARTAS DE PRESENTE ---
-    function flipCard(cardElement) {
-      cardElement.classList.toggle('flipped');
-      if (cardElement.classList.contains('flipped')) {
-        launchConfetti();
+    // ==========================================
+    // 2. SENHA PARA VER ANTES (palmeiras10)
+    // ==========================================
+    const unlockForm = document.getElementById("unlock-form");
+    const passwordInput = document.getElementById("password-input");
+    const errorMsg = document.getElementById("error-msg");
+
+    unlockForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const typed = passwordInput.value.trim();
+      if (typed === "palmeiras10") {
+        errorMsg.textContent = "";
+        unlockSite();
+      } else {
+        errorMsg.textContent = "Senha incorreta.";
       }
-    }
+    });
 
-    // --- SINTETIZADOR DE MELODIA SUAVE (SEM DEPENDER DE LINKS EXTERNOS) ---
-    let audioCtx = null;
-    let isPlaying = false;
-    let melodyInterval = null;
+    // ==========================================
+    // 3. QUIZ DE 5 PERGUNTAS (PARA VOCÊ MONTAR DEPOIS)
+    // ==========================================
+    const quizQuestions = [
+      {
+        question: "Pergunta 1 (edite aqui depois)",
+        options: ["Opção A", "Opção B", "Opção C", "Opção D"],
+        correctIndex: 0
+      },
+      {
+        question: "Pergunta 2 (edite aqui depois)",
+        options: ["Opção A", "Opção B", "Opção C", "Opção D"],
+        correctIndex: 0
+      },
+      {
+        question: "Pergunta 3 (edite aqui depois)",
+        options: ["Opção A", "Opção B", "Opção C", "Opção D"],
+        correctIndex: 0
+      },
+      {
+        question: "Pergunta 4 (edite aqui depois)",
+        options: ["Opção A", "Opção B", "Opção C", "Opção D"],
+        correctIndex: 0
+      },
+      {
+        question: "Pergunta 5 (edite aqui depois)",
+        options: ["Opção A", "Opção B", "Opção C", "Opção D"],
+        correctIndex: 0
+      }
+    ];
 
-    const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00];
-    let noteIndex = 0;
+    const userAnswers = Array(quizQuestions.length).fill(null);
+    const quizContainer = document.getElementById("quiz-container");
 
-    function playNote(freq) {
-      if (!audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    quizQuestions.forEach((item, qIdx) => {
+      const card = document.createElement("div");
+      card.className = "quiz-card";
 
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.7);
+      const num = document.createElement("div");
+      num.className = "q-number";
+      num.textContent = `Pergunta ${qIdx + 1} de ${quizQuestions.length}`;
 
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      const title = document.createElement("div");
+      title.className = "q-title";
+      title.textContent = item.question;
 
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.75);
-    }
+      const optionsDiv = document.createElement("div");
+      optionsDiv.className = "options";
 
-    function toggleAudio() {
-      const icon = document.getElementById('play-icon');
-      const text = document.getElementById('play-text');
+      item.options.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.textContent = optText;
 
-      if (!isPlaying)
+        btn.addEventListener("click", () => {
+          userAnswers[qIdx] = optIdx;
+          optionsDiv.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+
+        optionsDiv.appendChild(btn);
+      });
+
+      card.appendChild(num);
+      card.appendChild(title);
+      card.appendChild(optionsDiv);
+      quizContainer.appendChild(card);
+    });
+
+    document.getElementById("finish-quiz-btn").addEventListener("click", () => {
+      const unanswered = userAnswers.filter((a) => a === null).length;
+      const resultBox = document.getElementById("quiz-result");
+      resultBox.style.display = "block";
+
+      if (unanswered > 0) {
+        resultBox.textContent = `Falta responder ${unanswered} pergunta(s).`;
+        return;
+      }
+
+      let score = 0;
+      quizQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correctIndex) score++;
+      });
+
+      resultBox.textContent = `Você acertou ${score} de ${quizQuestions.length} perguntas.`;
+    });
+
+    // ==========================================
+    // 4. 6 BILHETES (PARA VOCÊ COLOCAR O TEXTO DEPOIS)
+    // ==========================================
+    const notesData = [
+      "Texto do bilhete 1 (coloque aqui depois)",
+      "Texto do bilhete 2 (coloque aqui depois)",
+      "Texto do bilhete 3 (coloque aqui depois)",
+      "Texto do bilhete 4 (coloque aqui depois)",
+      "Texto do bilhete 5 (coloque aqui depois)",
+      "Texto do bilhete 6 (coloque aqui depois)"
+    ];
+
+    const notesGrid = document.getElementById("notes-grid");
+
+    notesData.forEach((content, idx) => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "note-wrapper";
+
+      const card = document.createElement("div");
+      card.className = "note-card";
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-expanded", "false");
+
+      const badge = document.createElement("div");
+      badge.className = "note-badge";
+      badge.textContent = `Bilhete ${idx + 1}`;
+
+      const closedText = document.createElement("div");
+      closedText.className = "note-closed-text";
+      closedText.textContent = "Clique para desamassar e abrir";
+
+      const openText = document.createElement("div");
+      openText.className = "note-open-text";
+      openText.textContent = content;
+
+      card.appendChild(badge);
+      card.appendChild(closedText);
+      card.appendChild(openText);
+
+      function toggleNote() {
+        card.classList.toggle("unfolded");
+        const isOpen = card.classList.contains("unfolded");
+        card.setAttribute("aria-expanded", String(isOpen));
+      }
+
+      card.addEventListener("click", toggleNote);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleNote();
+        }
+      });
+
+      wrapper.appendChild(card);
+      notesGrid.appendChild(wrapper);
+    });
+  </script>
+</body>
+</html>
