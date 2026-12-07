@@ -8,18 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #120608;
-      --surface: #1e0b0f;
-      --surface-2: #2b1016;
-      --border: rgba(255, 110, 130, 0.18);
-      --text: #fff5f6;
-      --muted: #d8b4ba;
-      --accent: #e62e45;
-      --accent-2: #ff6b7d;
-      --error: #ff4d63;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -28,47 +16,46 @@
 
     html, body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      background-color: #160407;
+      color: #fff2f4;
       line-height: 1.65;
       min-height: 100vh;
     }
 
-    /* Bloqueia a rolagem normal quando o site principal estiver aberto */
     body.locked-scroll {
       overflow: hidden;
       height: 100vh;
       touch-action: none;
     }
 
-    /* TELA DE BLOQUEIO / CONTAGEM REGRESSIVA */
+    /* TELA INICIAL: CONTAGEM REGRESSIVA ATÉ 21 DE DEZEMBRO + SENHA */
     #lock-screen {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px 18px;
-      background: radial-gradient(circle at top, rgba(230, 46, 69, 0.2), transparent 55%), var(--bg);
+      background: radial-gradient(circle at top, rgba(220, 20, 45, 0.28), transparent 58%), #160407;
     }
 
     .lock-box {
       width: 100%;
       max-width: 520px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: #24070c;
+      border: 1px solid rgba(255, 59, 82, 0.35);
       border-radius: 24px;
       padding: 32px 22px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
     .lock-label {
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 2px;
-      color: var(--accent-2);
+      color: #ff5c70;
       margin-bottom: 10px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .lock-title {
@@ -76,7 +63,7 @@
       font-size: 2.2rem;
       line-height: 1.15;
       margin-bottom: 24px;
-      color: var(--text);
+      color: #fff2f4;
     }
 
     .countdown {
@@ -87,8 +74,8 @@
     }
 
     .cd-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: #330a11;
+      border: 1px solid rgba(255, 59, 82, 0.28);
       border-radius: 16px;
       padding: 14px 6px;
     }
@@ -96,7 +83,7 @@
     .cd-num {
       font-size: 1.7rem;
       font-weight: 700;
-      color: var(--accent-2);
+      color: #ff475e;
       font-variant-numeric: tabular-nums;
     }
 
@@ -104,7 +91,7 @@
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: var(--muted);
+      color: #e0adb5;
       margin-top: 2px;
     }
 
@@ -120,9 +107,9 @@
       width: 100%;
       padding: 14px 16px;
       border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
+      border: 1px solid rgba(255, 59, 82, 0.35);
+      background: #330a11;
+      color: #fff2f4;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1rem;
       outline: none;
@@ -131,7 +118,7 @@
     }
 
     input:focus {
-      border-color: var(--accent);
+      border-color: #ff2a44;
     }
 
     .btn {
@@ -139,7 +126,7 @@
       padding: 14px 18px;
       border: none;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent), #a61427);
+      background: linear-gradient(135deg, #e11d38, #8f081a);
       color: #ffffff;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
@@ -159,7 +146,7 @@
     .error-msg {
       min-height: 22px;
       font-size: 0.88rem;
-      color: var(--error);
+      color: #ff5c70;
       margin-top: 6px;
     }
 
@@ -169,8 +156,8 @@
     #rope-widget {
       position: fixed;
       top: 0;
-      right: 18px;
-      z-index: 9999;
+      right: 16px;
+      z-index: 99999;
       display: none;
       flex-direction: column;
       align-items: center;
@@ -178,70 +165,64 @@
       touch-action: none;
     }
 
-    .rope-anchor {
-      width: 18px;
-      height: 10px;
-      background: #4a151d;
-      border: 1px solid rgba(255, 107, 125, 0.4);
+    .rope-top-cap {
+      width: 24px;
+      height: 12px;
+      background: #b91c1c;
+      border: 2px solid #fca5a5;
       border-top: none;
-      border-radius: 0 0 8px 8px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
     }
 
-    .rope-cord {
-      width: 6px;
-      height: 75px; /* Altura inicial da corda */
+    .rope-line {
+      width: 7px;
+      height: 85px;
       background: repeating-linear-gradient(
-        45deg,
-        #c89b6e,
-        #c89b6e 4px,
-        #9e7247 4px,
-        #9e7247 8px
+        180deg,
+        #ef4444 0px,
+        #ef4444 7px,
+        #7f1d1d 7px,
+        #7f1d1d 14px
       );
-      border-radius: 3px;
-      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.5);
+      border-left: 1px solid rgba(255, 255, 255, 0.35);
+      border-right: 1px solid rgba(0, 0, 0, 0.6);
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.6);
     }
 
-    .rope-handle {
-      width: 38px;
-      height: 38px;
+    .rope-knob {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #ff5c70, #990f22);
-      border: 3px solid #ffd1d7;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), 0 0 14px rgba(230, 46, 69, 0.45);
+      background: radial-gradient(circle at 30% 30%, #ff4d61, #990b1d);
+      border: 3px solid #ffe4e8;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7), 0 0 18px rgba(239, 68, 68, 0.65);
       cursor: grab;
       display: flex;
       align-items: center;
       justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.1rem;
       margin-top: -2px;
-      position: relative;
-      transition: transform 0.1s ease;
     }
 
-    .rope-handle:active {
+    .rope-knob:active {
       cursor: grabbing;
       transform: scale(1.08);
     }
 
-    .rope-handle::after {
-      content: "↕";
-      color: #fff;
-      font-weight: 800;
-      font-size: 1rem;
-      line-height: 1;
-    }
-
-    .rope-tip {
+    .rope-label {
       margin-top: 8px;
-      background: rgba(30, 11, 15, 0.92);
-      border: 1px solid rgba(255, 107, 125, 0.35);
-      color: #ffd6dc;
+      background: #2b070e;
+      border: 1px solid #ff4d61;
+      color: #ffe4e8;
       font-size: 0.72rem;
-      font-weight: 600;
-      padding: 4px 9px;
+      font-weight: 700;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
       pointer-events: none;
     }
 
@@ -251,28 +232,28 @@
       position: fixed;
       inset: 0;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, rgba(230, 46, 69, 0.16), transparent 45%), var(--bg);
+      background: radial-gradient(circle at 50% 0%, rgba(225, 29, 56, 0.24), transparent 48%), #160407;
     }
 
     #scroll-content {
       will-change: transform;
-      padding-bottom: 120px;
+      padding-bottom: 130px;
     }
 
     .container {
       max-width: 680px;
       margin: 0 auto;
-      padding: 56px 56px 48px 20px; /* Espaço extra à direita para não bater na corda */
+      padding: 56px 68px 48px 20px;
     }
 
     .hero-letter {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: #24070c;
+      border: 1px solid rgba(255, 59, 82, 0.32);
       border-radius: 26px;
       padding: 36px 24px;
       margin-bottom: 52px;
       text-align: center;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
     }
 
     .hero-text {
@@ -280,7 +261,7 @@
       font-size: clamp(1.75rem, 4.5vw, 2.45rem);
       font-weight: 700;
       line-height: 1.32;
-      color: var(--text);
+      color: #fff2f4;
     }
 
     .section-block {
@@ -292,19 +273,19 @@
       font-size: 2rem;
       font-weight: 700;
       margin-bottom: 8px;
-      color: var(--accent-2);
+      color: #ff5c70;
     }
 
     .section-sub {
-      color: var(--muted);
+      color: #e0adb5;
       font-size: 0.94rem;
       margin-bottom: 22px;
     }
 
     /* QUIZ DE 5 PERGUNTAS */
     .quiz-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: #24070c;
+      border: 1px solid rgba(255, 59, 82, 0.28);
       border-radius: 20px;
       padding: 20px;
       margin-bottom: 14px;
@@ -314,7 +295,7 @@
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      color: var(--accent-2);
+      color: #ff5c70;
       font-weight: 700;
       margin-bottom: 6px;
     }
@@ -323,6 +304,7 @@
       font-weight: 600;
       font-size: 1.05rem;
       margin-bottom: 14px;
+      color: #fff2f4;
     }
 
     .options {
@@ -335,9 +317,9 @@
       text-align: left;
       padding: 12px 15px;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
+      border: 1px solid rgba(255, 59, 82, 0.25);
+      background: #330a11;
+      color: #fff2f4;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.94rem;
       cursor: pointer;
@@ -345,24 +327,24 @@
     }
 
     .option-btn:hover {
-      border-color: var(--accent-2);
+      border-color: #ff5c70;
     }
 
     .option-btn.selected {
-      background: rgba(230, 46, 69, 0.25);
-      border-color: var(--accent-2);
+      background: rgba(225, 29, 56, 0.35);
+      border-color: #ff475e;
       font-weight: 600;
     }
 
     .quiz-result {
       margin-top: 16px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: #330a11;
+      border: 1px solid rgba(255, 59, 82, 0.35);
       border-radius: 16px;
       padding: 18px;
       display: none;
       font-weight: 600;
-      color: var(--accent-2);
+      color: #ff6b7d;
     }
 
     /* 6 BILHETES COM 3 TOQUES PARA DESAMASSAR */
@@ -373,7 +355,6 @@
     }
 
     .note-wrapper {
-      perspective: 1000px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -391,7 +372,6 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      position: relative;
       transition:
         transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
         clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1),
@@ -401,80 +381,71 @@
         filter 0.45s ease;
     }
 
-    /* ESTÁGIO 0: Totalmente amassado igual bola de papel */
     .note-card.crumple-0 {
-      color: #2c1216;
+      color: #2b060c;
       background:
-        linear-gradient(125deg, rgba(0, 0, 0, 0.38) 0%, transparent 22%, rgba(255, 255, 255, 0.45) 35%, rgba(0, 0, 0, 0.32) 48%, transparent 62%, rgba(255, 255, 255, 0.35) 78%, rgba(0, 0, 0, 0.4) 100%),
-        linear-gradient(40deg, rgba(0, 0, 0, 0.32) 0%, rgba(255, 255, 255, 0.4) 28%, rgba(0, 0, 0, 0.28) 54%, rgba(255, 255, 255, 0.3) 80%, rgba(0, 0, 0, 0.35) 100%),
-        radial-gradient(circle at 30% 30%, #fff2f4, #dab6bc 65%, #b58b92 100%);
+        linear-gradient(125deg, rgba(0, 0, 0, 0.4) 0%, transparent 22%, rgba(255, 255, 255, 0.45) 35%, rgba(0, 0, 0, 0.34) 48%, transparent 62%, rgba(255, 255, 255, 0.35) 78%, rgba(0, 0, 0, 0.42) 100%),
+        linear-gradient(40deg, rgba(0, 0, 0, 0.34) 0%, rgba(255, 255, 255, 0.4) 28%, rgba(0, 0, 0, 0.28) 54%, rgba(255, 255, 255, 0.3) 80%, rgba(0, 0, 0, 0.36) 100%),
+        radial-gradient(circle at 30% 30%, #ffe8ec, #e09da8 65%, #b86b77 100%);
       clip-path: polygon(
         14% 4%, 36% 11%, 57% 2%, 81% 9%, 96% 24%,
         91% 48%, 98% 72%, 84% 93%, 62% 88%, 39% 97%,
         16% 90%, 3% 69%, 9% 45%, 2% 22%
       );
       transform: scale(0.84) rotate(-5deg);
-      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.7);
       filter: contrast(1.15);
     }
 
-    /* ESTÁGIO 1: 1º toque */
     .note-card.crumple-1 {
-      color: #2c1216;
+      color: #2b060c;
       background:
-        linear-gradient(132deg, rgba(0, 0, 0, 0.24) 0%, transparent 28%, rgba(255, 255, 255, 0.35) 44%, rgba(0, 0, 0, 0.2) 60%, transparent 78%, rgba(0, 0, 0, 0.22) 100%),
+        linear-gradient(132deg, rgba(0, 0, 0, 0.25) 0%, transparent 28%, rgba(255, 255, 255, 0.35) 44%, rgba(0, 0, 0, 0.2) 60%, transparent 78%, rgba(0, 0, 0, 0.22) 100%),
         linear-gradient(35deg, rgba(0, 0, 0, 0.18) 0%, rgba(255, 255, 255, 0.28) 38%, rgba(0, 0, 0, 0.16) 72%, transparent 100%),
-        radial-gradient(circle at 40% 35%, #fff5f7, #e8c8ce 75%, #d1a5ad 100%);
+        radial-gradient(circle at 40% 35%, #ffedf0, #edb6bf 75%, #d68e9a 100%);
       clip-path: polygon(
         6% 2%, 34% 6%, 64% 1%, 94% 5%, 98% 34%,
         95% 66%, 97% 95%, 68% 93%, 35% 98%, 5% 94%,
         2% 64%, 5% 32%
       );
       transform: scale(0.91) rotate(2.5deg);
-      box-shadow: 0 14px 25px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 14px 25px rgba(0, 0, 0, 0.55);
     }
 
-    /* ESTÁGIO 2: 2º toque */
     .note-card.crumple-2 {
-      color: #2c1216;
+      color: #2b060c;
       background:
         linear-gradient(140deg, rgba(0, 0, 0, 0.1) 0%, transparent 35%, rgba(255, 255, 255, 0.25) 52%, rgba(0, 0, 0, 0.08) 70%, transparent 100%),
-        linear-gradient(25deg, rgba(0, 0, 0, 0.08) 0%, transparent 50%, rgba(0, 0, 0, 0.07) 100%),
-        linear-gradient(180deg, #fff7f8 0%, #f5dce0 100%);
+        linear-gradient(180deg, #fff2f4 0%, #f7cfd6 100%);
       clip-path: polygon(
         2% 1%, 50% 2%, 98% 1%, 99% 50%,
         98% 99%, 50% 98%, 2% 99%, 1% 50%
       );
       transform: scale(0.96) rotate(-1deg);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
     }
 
-    /* ESTÁGIO 3: 3º toque - Totalmente liso */
     .note-card.crumple-3 {
-      color: #240d11;
-      background: linear-gradient(180deg, #fff9fa 0%, #fdebec 100%);
+      color: #240409;
+      background: linear-gradient(180deg, #fff7f8 0%, #fde3e7 100%);
       clip-path: polygon(
         0% 0%, 50% 0%, 100% 0%, 100% 50%,
         100% 100%, 50% 100%, 0% 100%, 0% 50%
       );
       border-radius: 18px;
       transform: scale(1) rotate(0deg);
-      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5);
       align-items: flex-start;
       text-align: left;
       justify-content: flex-start;
-      border: 1px solid rgba(255, 107, 125, 0.55);
-    }
-
-    .note-card:active {
-      transform: scale(0.93);
+      border: 1px solid rgba(255, 71, 94, 0.65);
     }
 
     .note-badge {
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      color: #b5192e;
+      color: #b91c1c;
       font-weight: 800;
       margin-bottom: 6px;
     }
@@ -482,7 +453,7 @@
     .note-status-text {
       font-size: 0.92rem;
       font-weight: 700;
-      color: #3d181e;
+      color: #3b0912;
       line-height: 1.35;
     }
 
@@ -496,19 +467,19 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: rgba(61, 24, 30, 0.25);
+      background: rgba(59, 9, 18, 0.25);
       transition: background 0.25s ease, transform 0.25s ease;
     }
 
     .note-dot.active {
-      background: #d91e38;
+      background: #dc2626;
       transform: scale(1.2);
     }
 
     .note-open-text {
       display: none;
       font-size: 0.96rem;
-      color: #240d11;
+      color: #240409;
       line-height: 1.6;
       white-space: pre-line;
       margin-top: 4px;
@@ -521,27 +492,21 @@
 
     .note-card.crumple-3 .note-open-text {
       display: block;
-      animation: fadeText 0.35s ease;
-    }
-
-    @keyframes fadeText {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     /* SEGUNDO TEXTO FINAL */
     .final-letter {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: #24070c;
+      border: 1px solid rgba(255, 59, 82, 0.32);
       border-radius: 26px;
       padding: 32px 24px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
     }
 
     .final-text {
       font-size: 1.04rem;
       line-height: 1.8;
-      color: var(--text);
+      color: #fff2f4;
     }
   </style>
 </head>
@@ -587,10 +552,10 @@
 
   <!-- CORDINHA DE ROLAGEM NO CANTO SUPERIOR DIREITO -->
   <div id="rope-widget" aria-label="Puxe a corda para subir a página">
-    <div class="rope-anchor"></div>
-    <div class="rope-cord" id="rope-cord"></div>
-    <div class="rope-handle" id="rope-handle" title="Arraste para baixo para subir a tela"></div>
-    <div class="rope-tip" id="rope-tip">Puxe a corda ↓</div>
+    <div class="rope-top-cap"></div>
+    <div class="rope-line" id="rope-line"></div>
+    <div class="rope-knob" id="rope-knob" title="Arraste para baixo para subir a tela">↕</div>
+    <div class="rope-label" id="rope-label">Puxe ↓</div>
   </div>
 
   <!-- SITE COMPLETO -->
@@ -665,7 +630,7 @@
       mainSite.style.display = "block";
       ropeWidget.style.display = "flex";
       document.body.classList.add("locked-scroll");
-      resetRopePosition();
+      resetRope();
     }
 
     function updateCountdown() {
@@ -716,115 +681,104 @@
     // ==========================================
     // 3. CORDINHA NO CANTO DIREITO PARA SUBIR/DESCER A TELA
     // ==========================================
-    const ropeCord = document.getElementById("rope-cord");
-    const ropeHandle = document.getElementById("rope-handle");
-    const ropeTip = document.getElementById("rope-tip");
+    const ropeLine = document.getElementById("rope-line");
+    const ropeKnob = document.getElementById("rope-knob");
+    const ropeLabel = document.getElementById("rope-label");
     const scrollContent = document.getElementById("scroll-content");
 
-    const MIN_CORD = 75;
-    let currentCord = MIN_CORD;
-    let isDraggingRope = false;
-    let startY = 0;
-    let startCord = MIN_CORD;
+    const MIN_LINE = 85;
+    let currentLine = MIN_LINE;
+    let dragging = false;
+    let dragStartY = 0;
+    let dragStartLine = MIN_LINE;
 
-    function getMaxCord() {
-      // Deixa a corda puxar até perto da parte de baixo da tela
-      return Math.max(220, window.innerHeight - 130);
+    function getMaxLine() {
+      return Math.max(240, window.innerHeight - 135);
     }
 
-    function syncPageWithRope() {
-      const maxCord = getMaxCord();
-      currentCord = Math.max(MIN_CORD, Math.min(maxCord, currentCord));
-      ropeCord.style.height = currentCord + "px";
+    function applyRopeScroll() {
+      const maxLine = getMaxLine();
+      currentLine = Math.max(MIN_LINE, Math.min(maxLine, currentLine));
+      ropeLine.style.height = currentLine + "px";
 
-      const progress = (currentCord - MIN_CORD) / (maxCord - MIN_CORD);
-      const maxScroll = Math.max(0, scrollContent.scrollHeight - window.innerHeight);
-      const translateY = -progress * maxScroll;
+      const ratio = (currentLine - MIN_LINE) / (maxLine - MIN_LINE);
+      const maxOffset = Math.max(0, scrollContent.scrollHeight - window.innerHeight);
+      const offsetY = -ratio * maxOffset;
 
-      scrollContent.style.transform = `translateY(${translateY}px)`;
+      scrollContent.style.transform = `translateY(${offsetY}px)`;
 
-      if (progress > 0.85) {
-        ropeTip.textContent = "Suba a corda ↑";
-      } else if (progress > 0.08) {
-        ropeTip.textContent = "Puxe mais ↓";
+      if (ratio > 0.85) {
+        ropeLabel.textContent = "Suba ↑";
+      } else if (ratio > 0.05) {
+        ropeLabel.textContent = "Puxe mais ↓";
       } else {
-        ropeTip.textContent = "Puxe a corda ↓";
+        ropeLabel.textContent = "Puxe ↓";
       }
     }
 
-    function resetRopePosition() {
-      currentCord = MIN_CORD;
-      syncPageWithRope();
+    function resetRope() {
+      currentLine = MIN_LINE;
+      applyRopeScroll();
     }
 
-    // Bloqueia qualquer tentativa de rolar com rodinha do mouse, teclado ou arrastar tela
     window.addEventListener("wheel", (e) => {
       if (isUnlocked) e.preventDefault();
     }, { passive: false });
 
     window.addEventListener("touchmove", (e) => {
-      if (isUnlocked && !isDraggingRope) {
+      if (isUnlocked && !dragging) {
         e.preventDefault();
       }
     }, { passive: false });
 
     window.addEventListener("keydown", (e) => {
       if (!isUnlocked) return;
-      const blockedKeys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
-      if (blockedKeys.includes(e.key) && document.activeElement.tagName !== "INPUT") {
+      const blocked = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+      if (blocked.includes(e.key) && document.activeElement.tagName !== "INPUT") {
         e.preventDefault();
       }
     });
 
-    // Eventos de arrastar a cordinha (Mouse + Celular/Touch)
-    function startDrag(clientY) {
-      isDraggingRope = true;
-      startY = clientY;
-      startCord = currentCord;
-    }
-
-    function onDrag(clientY) {
-      if (!isDraggingRope) return;
-      const deltaY = clientY - startY;
-      currentCord = startCord + deltaY;
-      syncPageWithRope();
-    }
-
-    function endDrag() {
-      isDraggingRope = false;
-    }
-
-    ropeHandle.addEventListener("mousedown", (e) => {
+    ropeKnob.addEventListener("mousedown", (e) => {
       e.preventDefault();
-      startDrag(e.clientY);
+      dragging = true;
+      dragStartY = e.clientY;
+      dragStartLine = currentLine;
     });
 
     window.addEventListener("mousemove", (e) => {
-      if (isDraggingRope) {
-        e.preventDefault();
-        onDrag(e.clientY);
-      }
+      if (!dragging) return;
+      e.preventDefault();
+      currentLine = dragStartLine + (e.clientY - dragStartY);
+      applyRopeScroll();
     });
 
-    window.addEventListener("mouseup", endDrag);
+    window.addEventListener("mouseup", () => {
+      dragging = false;
+    });
 
-    ropeHandle.addEventListener("touchstart", (e) => {
+    ropeKnob.addEventListener("touchstart", (e) => {
       e.preventDefault();
       if (e.touches.length > 0) {
-        startDrag(e.touches[0].clientY);
+        dragging = true;
+        dragStartY = e.touches[0].clientY;
+        dragStartLine = currentLine;
       }
     }, { passive: false });
 
     window.addEventListener("touchmove", (e) => {
-      if (isDraggingRope && e.touches.length > 0) {
-        e.preventDefault();
-        onDrag(e.touches[0].clientY);
-      }
+      if (!dragging || e.touches.length === 0) return;
+      e.preventDefault();
+      currentLine = dragStartLine + (e.touches[0].clientY - dragStartY);
+      applyRopeScroll();
     }, { passive: false });
 
-    window.addEventListener("touchend", endDrag);
+    window.addEventListener("touchend", () => {
+      dragging = false;
+    });
+
     window.addEventListener("resize", () => {
-      if (isUnlocked) syncPageWithRope();
+      if (isUnlocked) applyRopeScroll();
     });
 
     // ==========================================
@@ -904,7 +858,7 @@
 
       if (unanswered > 0) {
         resultBox.textContent = `Falta responder ${unanswered} pergunta(s).`;
-        syncPageWithRope();
+        applyRopeScroll();
         return;
       }
 
@@ -914,7 +868,7 @@
       });
 
       resultBox.textContent = `Você acertou ${score} de ${quizQuestions.length} perguntas.`;
-      syncPageWithRope();
+      applyRopeScroll();
     });
 
     // ==========================================
@@ -990,8 +944,7 @@
           card.setAttribute("aria-expanded", "true");
         }
 
-        // Recalcula altura total caso o texto do bilhete mude o tamanho da página
-        setTimeout(syncPageWithRope, 50);
+        setTimeout(applyRopeScroll, 50);
       }
 
       function handleTap() {
