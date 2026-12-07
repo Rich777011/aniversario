@@ -282,7 +282,7 @@
       margin-bottom: 22px;
     }
 
-    /* QUIZ DE 5 PERGUNTAS */
+    /* QUIZ DE 5 PERGUNTAS COM 2 CHANCES */
     .quiz-card {
       background: #24070c;
       border: 1px solid rgba(255, 59, 82, 0.28);
@@ -291,13 +291,31 @@
       margin-bottom: 14px;
     }
 
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
     .q-number {
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 1.5px;
       color: #ff5c70;
       font-weight: 700;
-      margin-bottom: 6px;
+    }
+
+    .q-chances {
+      font-size: 0.78rem;
+      color: #ffd6dc;
+      background: #330a11;
+      border: 1px solid rgba(255, 92, 112, 0.3);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
     }
 
     .q-title {
@@ -305,6 +323,37 @@
       font-size: 1.05rem;
       margin-bottom: 14px;
       color: #fff2f4;
+    }
+
+    .text-answer-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .text-answer-row input {
+      flex: 1;
+      min-width: 190px;
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+    }
+
+    .check-text-btn {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #e11d38, #8f081a);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .check-text-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .options {
@@ -326,25 +375,46 @@
       transition: border-color 0.2s, background 0.2s;
     }
 
-    .option-btn:hover {
+    .option-btn:hover:not(:disabled) {
       border-color: #ff5c70;
     }
 
-    .option-btn.selected {
-      background: rgba(225, 29, 56, 0.35);
-      border-color: #ff475e;
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.72;
+    }
+
+    .option-btn.wrong-picked {
+      background: rgba(127, 29, 29, 0.45);
+      border-color: #ef4444;
+    }
+
+    .option-btn.correct-picked {
+      background: rgba(225, 29, 56, 0.38);
+      border-color: #ff6b7d;
+      font-weight: 700;
+      opacity: 1;
+    }
+
+    .q-feedback {
+      margin-top: 10px;
+      min-height: 20px;
+      font-size: 0.88rem;
       font-weight: 600;
+      color: #ffb3bd;
     }
 
     .quiz-result {
       margin-top: 16px;
       background: #330a11;
-      border: 1px solid rgba(255, 59, 82, 0.35);
+      border: 1px solid rgba(255, 59, 82, 0.4);
       border-radius: 16px;
       padding: 18px;
       display: none;
-      font-weight: 600;
-      color: #ff6b7d;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff2f4;
+      text-align: center;
     }
 
     /* 6 BILHETES COM 3 TOQUES PARA DESAMASSAR */
@@ -649,12 +719,12 @@
         <!-- QUIZ DE 5 PERGUNTAS -->
         <section class="section-block" id="quiz-section">
           <h2 class="section-heading">Quiz</h2>
-          <p class="section-sub">5 perguntas (você pode editar as perguntas e opções depois).</p>
+          <p class="section-sub">Você tem 2 chances em cada pergunta. Errou a primeira, tenta de novo; errou 2, perdeu a questão.</p>
 
           <div id="quiz-container"></div>
 
           <button type="button" class="btn" id="finish-quiz-btn" style="margin-top: 8px;">
-            Ver resultado do quiz
+            Ver resultado final
           </button>
           <div class="quiz-result" id="quiz-result"></div>
         </section>
@@ -872,92 +942,221 @@
     });
 
     // ==========================================
-    // 4. QUIZ DE 5 PERGUNTAS (PARA VOCÊ MONTAR DEPOIS)
+    // 4. QUIZ DE 5 PERGUNTAS (2 CHANCES CADA)
     // ==========================================
     const quizQuestions = [
       {
-        question: "Pergunta 1 (edite aqui depois)",
-        options: ["Opção A", "Opção B", "Opção C", "Opção D"],
-        correctIndex: 0
+        type: "text",
+        question: "qual foi o primeiro apelido que eu te dei?",
+        acceptedAnswers: ["babybife", "babyalive"]
       },
       {
-        question: "Pergunta 2 (edite aqui depois)",
-        options: ["Opção A", "Opção B", "Opção C", "Opção D"],
-        correctIndex: 0
+        type: "choice",
+        question: "em que mês ficamos a 1 vez?",
+        options: ["maio", "abril", "fevereiro"],
+        correctOption: "maio"
       },
       {
-        question: "Pergunta 3 (edite aqui depois)",
-        options: ["Opção A", "Opção B", "Opção C", "Opção D"],
-        correctIndex: 0
+        type: "choice",
+        question: "entre essas qual eu mais gosto de fazer quando to com você",
+        options: ["te apertar", "te beijar", "mexer no seu cabelo"],
+        correctOption: "te apertar"
       },
       {
-        question: "Pergunta 4 (edite aqui depois)",
-        options: ["Opção A", "Opção B", "Opção C", "Opção D"],
-        correctIndex: 0
+        type: "choice",
+        question: "qual o melhor clima",
+        options: ["calor", "frio", "calor com chuva"],
+        correctOption: "calor com chuva"
       },
       {
-        question: "Pergunta 5 (edite aqui depois)",
-        options: ["Opção A", "Opção B", "Opção C", "Opção D"],
-        correctIndex: 0
+        type: "choice",
+        question: "qual é minha musica favorita do jorge vercillo",
+        options: ["melhor lugar", "monalisa", "raios da manhã"],
+        correctOption: "raios da manhã"
       }
     ];
 
-    const userAnswers = Array(quizQuestions.length).fill(null);
+    const questionState = quizQuestions.map(() => ({
+      attemptsUsed: 0,
+      maxAttempts: 2,
+      resolved: false,
+      won: false
+    }));
+
     const quizContainer = document.getElementById("quiz-container");
 
     quizQuestions.forEach((item, qIdx) => {
+      const state = questionState[qIdx];
       const card = document.createElement("div");
       card.className = "quiz-card";
+
+      const header = document.createElement("div");
+      header.className = "q-header";
 
       const num = document.createElement("div");
       num.className = "q-number";
       num.textContent = `Pergunta ${qIdx + 1} de ${quizQuestions.length}`;
 
+      const chancesBadge = document.createElement("div");
+      chancesBadge.className = "q-chances";
+      chancesBadge.textContent = "2 chances";
+
+      header.appendChild(num);
+      header.appendChild(chancesBadge);
+
       const title = document.createElement("div");
       title.className = "q-title";
       title.textContent = item.question;
 
-      const optionsDiv = document.createElement("div");
-      optionsDiv.className = "options";
+      const feedback = document.createElement("div");
+      feedback.className = "q-feedback";
 
-      item.options.forEach((optText, optIdx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option-btn";
-        btn.textContent = optText;
+      function updateChancesBadge() {
+        if (state.resolved) {
+          chancesBadge.textContent = state.won ? "Acertou" : "Perdeu a questão";
+        } else {
+          const left = state.maxAttempts - state.attemptsUsed;
+          chancesBadge.textContent = left === 1 ? "Última chance (1)" : "2 chances";
+        }
+      }
 
-        btn.addEventListener("click", () => {
-          userAnswers[qIdx] = optIdx;
-          optionsDiv.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected"));
-          btn.classList.add("selected");
+      card.appendChild(header);
+      card.appendChild(title);
+
+      if (item.type === "text") {
+        const row = document.createElement("div");
+        row.className = "text-answer-row";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.placeholder = "Digite sua resposta...";
+
+        const checkBtn = document.createElement("button");
+        checkBtn.type = "button";
+        checkBtn.className = "check-text-btn";
+        checkBtn.textContent = "Responder";
+
+        function submitTextAnswer() {
+          if (state.resolved) return;
+          const normalized = input.value.trim().toLowerCase();
+          if (!normalized) {
+            feedback.textContent = "Escreve alguma coisa antes.";
+            return;
+          }
+
+          state.attemptsUsed++;
+          const isRight = item.acceptedAnswers.includes(normalized);
+
+          if (isRight) {
+            state.resolved = true;
+            state.won = true;
+            input.disabled = true;
+            checkBtn.disabled = true;
+            feedback.textContent = "Acertou!";
+          } else if (state.attemptsUsed < state.maxAttempts) {
+            feedback.textContent = "Errou a primeira! Tenta de novo (mais 1 chance).";
+            input.value = "";
+            input.focus();
+          } else {
+            state.resolved = true;
+            state.won = false;
+            input.disabled = true;
+            checkBtn.disabled = true;
+            feedback.textContent = "Errou as 2 chances e perdeu a questão.";
+          }
+
+          updateChancesBadge();
+          setTimeout(applyRopeScroll, 40);
+        }
+
+        checkBtn.addEventListener("click", submitTextAnswer);
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            submitTextAnswer();
+          }
         });
 
-        optionsDiv.appendChild(btn);
-      });
+        row.appendChild(input);
+        row.appendChild(checkBtn);
+        card.appendChild(row);
+      } else {
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
 
-      card.appendChild(num);
-      card.appendChild(title);
-      card.appendChild(optionsDiv);
+        const optionButtons = item.options.map((optText) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", () => {
+            if (state.resolved || btn.disabled) return;
+
+            state.attemptsUsed++;
+            if (optText === item.correctOption) {
+              state.resolved = true;
+              state.won = true;
+              btn.classList.add("correct-picked");
+              optionButtons.forEach((b) => (b.disabled = true));
+              feedback.textContent = "Acertou!";
+            } else {
+              btn.classList.add("wrong-picked");
+              btn.disabled = true;
+              if (state.attemptsUsed < state.maxAttempts) {
+                feedback.textContent = "Errou a primeira! Tenta de novo (mais 1 chance).";
+              } else {
+                state.resolved = true;
+                state.won = false;
+                optionButtons.forEach((b) => (b.disabled = true));
+                feedback.textContent = "Errou as 2 chances e perdeu a questão.";
+              }
+            }
+
+            updateChancesBadge();
+            setTimeout(applyRopeScroll, 40);
+          });
+
+          optionsDiv.appendChild(btn);
+          return btn;
+        });
+
+        card.appendChild(optionsDiv);
+      }
+
+      card.appendChild(feedback);
       quizContainer.appendChild(card);
     });
 
     document.getElementById("finish-quiz-btn").addEventListener("click", () => {
-      const unanswered = userAnswers.filter((a) => a === null).length;
       const resultBox = document.getElementById("quiz-result");
       resultBox.style.display = "block";
 
-      if (unanswered > 0) {
-        resultBox.textContent = `Falta responder ${unanswered} pergunta(s).`;
+      const pendingCount = questionState.filter((s) => !s.resolved).length;
+      if (pendingCount > 0) {
+        resultBox.textContent = `Ainda faltam ${pendingCount} pergunta(s) para você finalizar.`;
         applyRopeScroll();
         return;
       }
 
-      let score = 0;
-      quizQuestions.forEach((q, idx) => {
-        if (userAnswers[idx] === q.correctIndex) score++;
-      });
+      const hits = questionState.filter((s) => s.won).length;
+      let finalMsg = "";
 
-      resultBox.textContent = `Você acertou ${score} de ${quizQuestions.length} perguntas.`;
+      if (hits === 0) {
+        finalMsg = "zero acertos? ta de brincadeira kkk";
+      } else if (hits === 1) {
+        finalMsg = "me odeiaa?????";
+      } else if (hits === 2) {
+        finalMsg = "vai ficar sem presentee";
+      } else if (hits === 3) {
+        finalMsg = "ta sabendo.. to devendo uma paçoquinha";
+      } else if (hits === 4) {
+        finalMsg = "quasee bb, to devendo um chocolate";
+      } else if (hits === 5) {
+        finalMsg = "ta mto esperta.., to devendo um presente, vc escolhe";
+      }
+
+      resultBox.textContent = `${hits}/5 acertos — ${finalMsg}`;
       applyRopeScroll();
     });
 
@@ -965,12 +1164,12 @@
     // 5. 6 BILHETES (3 TOQUES PARA DESAMASSAR)
     // ==========================================
     const notesData = [
-      "Texto do bilhete 1 (coloque aqui depois)",
-      "Texto do bilhete 2 (coloque aqui depois)",
-      "Texto do bilhete 3 (coloque aqui depois)",
-      "Texto do bilhete 4 (coloque aqui depois)",
-      "Texto do bilhete 5 (coloque aqui depois)",
-      "Texto do bilhete 6 (coloque aqui depois)"
+      "amo quando você manda audio cantando",
+      "amo quando você me da abraços demorados",
+      "amo quando você me manda foto aleatória",
+      "amo quando você diz que lembrou de mim em coisas da sua rotina",
+      "amo quando você ri alto",
+      "amo quando você fala outra língua rs"
     ];
 
     const notesGrid = document.getElementById("notes-grid");
@@ -1078,7 +1277,6 @@
       const maxLeft = Math.max(pad, arenaWidth - btnWidth - pad);
       const maxTop = Math.max(pad, arenaHeight - btnHeight - pad);
 
-      // Move um pouco para o lado, cima ou baixo de forma aleatória dentro da área
       const randomLeft = Math.floor(pad + Math.random() * (maxLeft - pad));
       const randomTop = Math.floor(pad + Math.random() * (maxTop - pad));
 
