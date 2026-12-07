@@ -418,7 +418,7 @@
     }
 
     /* ==========================================
-       6 BILHETES (SEM TEXTO/NÚMERO AMASSADO + CADERNO COM LINHAS VERMELHAS)
+       6 BILHETES (TRANSPARENTES + HARMONIZADOS + CADERNO COM LINHAS VERMELHAS)
        ========================================== */
     .notes-grid {
       display: grid;
@@ -444,6 +444,7 @@
       justify-content: center;
       align-items: center;
       text-align: center;
+      backdrop-filter: blur(4px);
       transition:
         transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
         clip-path 0.45s cubic-bezier(0.22, 1, 0.36, 1),
@@ -455,57 +456,57 @@
 
     .note-card.crumple-0 {
       background:
-        linear-gradient(125deg, rgba(0, 0, 0, 0.42) 0%, transparent 22%, rgba(255, 255, 255, 0.45) 35%, rgba(0, 0, 0, 0.35) 48%, transparent 62%, rgba(255, 255, 255, 0.35) 78%, rgba(0, 0, 0, 0.45) 100%),
-        linear-gradient(40deg, rgba(0, 0, 0, 0.35) 0%, rgba(255, 255, 255, 0.4) 28%, rgba(0, 0, 0, 0.3) 54%, rgba(255, 255, 255, 0.3) 80%, rgba(0, 0, 0, 0.38) 100%),
-        radial-gradient(circle at 30% 30%, #fff0f2, #e09da8 65%, #b56672 100%);
+        linear-gradient(125deg, rgba(0, 0, 0, 0.35) 0%, transparent 24%, rgba(255, 130, 145, 0.22) 38%, rgba(0, 0, 0, 0.28) 52%, transparent 66%, rgba(255, 130, 145, 0.18) 80%, rgba(0, 0, 0, 0.35) 100%),
+        linear-gradient(40deg, rgba(0, 0, 0, 0.28) 0%, rgba(255, 180, 190, 0.2) 30%, rgba(0, 0, 0, 0.24) 56%, rgba(255, 180, 190, 0.16) 80%, rgba(0, 0, 0, 0.3) 100%),
+        radial-gradient(circle at 30% 30%, rgba(255, 150, 165, 0.34), rgba(145, 22, 38, 0.34) 68%, rgba(65, 8, 16, 0.46) 100%);
       clip-path: polygon(
         14% 4%, 36% 11%, 57% 2%, 81% 9%, 96% 24%,
         91% 48%, 98% 72%, 84% 93%, 62% 88%, 39% 97%,
         16% 90%, 3% 69%, 9% 45%, 2% 22%
       );
       transform: scale(0.84) rotate(-5deg);
-      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.7);
-      filter: contrast(1.15);
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.55);
+      filter: contrast(1.08);
     }
 
     .note-card.crumple-1 {
       background:
-        linear-gradient(132deg, rgba(0, 0, 0, 0.25) 0%, transparent 28%, rgba(255, 255, 255, 0.35) 44%, rgba(0, 0, 0, 0.2) 60%, transparent 78%, rgba(0, 0, 0, 0.22) 100%),
-        linear-gradient(35deg, rgba(0, 0, 0, 0.18) 0%, rgba(255, 255, 255, 0.28) 38%, rgba(0, 0, 0, 0.16) 72%, transparent 100%),
-        radial-gradient(circle at 40% 35%, #fff3f5, #edb6bf 75%, #d68e9a 100%);
+        linear-gradient(132deg, rgba(0, 0, 0, 0.22) 0%, transparent 30%, rgba(255, 150, 165, 0.22) 45%, rgba(0, 0, 0, 0.18) 62%, transparent 78%, rgba(0, 0, 0, 0.2) 100%),
+        linear-gradient(35deg, rgba(0, 0, 0, 0.16) 0%, rgba(255, 180, 190, 0.18) 40%, rgba(0, 0, 0, 0.14) 72%, transparent 100%),
+        radial-gradient(circle at 40% 35%, rgba(255, 175, 188, 0.36), rgba(165, 28, 46, 0.34) 75%, rgba(75, 10, 19, 0.45) 100%);
       clip-path: polygon(
         6% 2%, 34% 6%, 64% 1%, 94% 5%, 98% 34%,
         95% 66%, 97% 95%, 68% 93%, 35% 98%, 5% 94%,
         2% 64%, 5% 32%
       );
       transform: scale(0.91) rotate(2.5deg);
-      box-shadow: 0 14px 25px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 25px rgba(0, 0, 0, 0.45);
     }
 
     .note-card.crumple-2 {
       background:
-        linear-gradient(140deg, rgba(0, 0, 0, 0.1) 0%, transparent 35%, rgba(255, 255, 255, 0.25) 52%, rgba(0, 0, 0, 0.08) 70%, transparent 100%),
-        linear-gradient(180deg, #fff6f7 0%, #f8d6dc 100%);
+        linear-gradient(140deg, rgba(0, 0, 0, 0.12) 0%, transparent 35%, rgba(255, 185, 196, 0.18) 52%, rgba(0, 0, 0, 0.1) 70%, transparent 100%),
+        linear-gradient(180deg, rgba(255, 210, 218, 0.32) 0%, rgba(155, 26, 44, 0.36) 100%);
       clip-path: polygon(
         2% 1%, 50% 2%, 98% 1%, 99% 50%,
         98% 99%, 50% 98%, 2% 99%, 1% 50%
       );
       transform: scale(0.96) rotate(-1deg);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.38);
     }
 
-    /* ESTÁGIO 3: FOLHA DE CADERNO COM LINHAS VERMELHAS */
+    /* ESTÁGIO 3: FOLHA DE CADERNO TRANSPARENTE COM LINHAS VERMELHAS */
     .note-card.crumple-3 {
-      color: #2b060c;
-      background-color: #fff9fa;
+      color: #fff2f4;
+      background-color: rgba(58, 12, 20, 0.62);
       background-image:
-        linear-gradient(90deg, transparent 34px, rgba(220, 38, 38, 0.45) 34px, rgba(220, 38, 38, 0.45) 36px, transparent 36px),
+        linear-gradient(90deg, transparent 34px, rgba(255, 71, 94, 0.55) 34px, rgba(255, 71, 94, 0.55) 36px, transparent 36px),
         repeating-linear-gradient(
           180deg,
           transparent 0px,
           transparent 27px,
-          rgba(225, 29, 56, 0.34) 27px,
-          rgba(225, 29, 56, 0.34) 29px
+          rgba(255, 92, 112, 0.35) 27px,
+          rgba(255, 92, 112, 0.35) 29px
         );
       clip-path: polygon(
         0% 0%, 50% 0%, 100% 0%, 100% 50%,
@@ -514,18 +515,18 @@
       border-radius: 16px;
       padding: 20px 18px 22px 46px;
       transform: scale(1) rotate(0deg);
-      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.48);
       justify-content: space-between;
       align-items: center;
       text-align: center;
-      border: 1px solid rgba(255, 71, 94, 0.65);
+      border: 1px solid rgba(255, 92, 112, 0.45);
     }
 
     .note-decor {
       display: none;
       font-size: 1rem;
       letter-spacing: 6px;
-      color: #c81e36;
+      color: #ff7586;
       font-weight: 700;
       width: 100%;
     }
@@ -535,7 +536,7 @@
       font-family: 'Dancing Script', 'Cormorant Garamond', cursive;
       font-size: 1.72rem;
       font-weight: 700;
-      color: #240409;
+      color: #fff5f6;
       line-height: 1.25;
       width: 100%;
       padding: 6px 0;
@@ -559,20 +560,28 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    /* SEGUNDO TEXTO FINAL */
+    /* SEGUNDO TEXTO FINAL (MAIOR) */
     .final-letter {
       background: #24070c;
       border: 1px solid rgba(255, 59, 82, 0.32);
       border-radius: 26px;
-      padding: 32px 24px;
+      padding: 36px 26px;
       margin-bottom: 44px;
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
     }
 
     .final-text {
-      font-size: 1.04rem;
-      line-height: 1.8;
+      font-size: 1.06rem;
+      line-height: 1.88;
       color: #fff2f4;
+    }
+
+    .final-text p {
+      margin-bottom: 18px;
+    }
+
+    .final-text p:last-child {
+      margin-bottom: 0;
     }
 
     /* MECÂNICA APÓS O ÚLTIMO TEXTO (SIM VS NÃO FUGITIVO) */
@@ -657,7 +666,7 @@
   <section id="lock-screen">
     <div class="lock-box">
       <div class="lock-label">Contagem Regressiva • 21 de Dezembro</div>
-      <h1 class="lock-title">Falta pouco para o dia da Sophie</h1>
+      <h1 class="lock-title">falta pouco para seu dia amorzaoo</h1>
 
       <div class="countdown" aria-label="Contagem regressiva até 21 de dezembro">
         <div class="cd-item">
@@ -707,7 +716,7 @@
         <!-- TEXTO DE ABERTURA -->
         <section class="hero-letter">
           <p class="hero-text">
-            FELIZ ANIVERSÁRIO MEU AMORR!!! hoje é seu dia, o dia em que nasceu a menina mais importante do mundo para mim, desde que te conheci tudo é mais feliz e leve , você é a melhor coisa que já me aconteceu. Espero que eu possa fazer esse dia um pouquinhoo melhor para você.
+            FELIZ ANIVERSÁRIO MEU AMOR!!! hoje é seu dia, espero que eu possa fazer ele um pouco melhor, assim como vc faz com todos meus dias.
           </p>
         </section>
 
@@ -731,11 +740,22 @@
           <div class="notes-grid" id="notes-grid"></div>
         </section>
 
-        <!-- SEGUNDO TEXTO -->
+        <!-- SEGUNDO TEXTO (MAIOR) -->
         <section class="final-letter">
-          <p class="final-text">
-            Sophie, fico muito feliz de ter conhecido você e poder celebrar esse dia tão importante... Esse ano ganhei você! o maior presente que eu poderia receber. Você é minha melhor amiga, meu porto seguro, minha confidente.. vc é meu tudo, é uma pessoa que transforma tudo a sua volta em amor e alegria, acho muito difícil colocar em palavras o tanto que vc significa pra mim. Você é a parte mais bonita do meu dia, como ja te falei com vc sinto tudo mais leve, estar ao seu lado me traz uma paz enorme que não consigo em nenhuma outra pessoa. Quero poder te fazer mais feliz todos os dias do ano, mas hoje só quero te agradecer por ser quem você é, essa menina com tanto amor e felicidade que transborda, linda por dentro e por fora carinhosa.. bom se eu escrever tudo que você é esse texto aqui n vai ter fim kk. Que vc realize todos seu sonhos e objetivos, espero que seja cheio de conquistas, momentos felizes, risadas, e muito amor.. isso eu prometo nunca deixar te faltar assim como com vc nunca me faltou, feliz aniversário meu amorzao. Te amo para sempre!
-          </p>
+          <div class="final-text">
+            <p>
+              Sophie, fico muito feliz de ter conhecido você e poder celebrar esse dia tão importante... Esse ano ganhei você! o maior presente que eu poderia receber. Você é minha melhor amiga, meu porto seguro, minha confidente.. vc é meu tudo, é uma pessoa que transforma tudo a sua volta em amor e alegria, acho muito difícil colocar em palavras o tanto que vc significa pra mim.
+            </p>
+            <p>
+              Você é a parte mais bonita do meu dia, como ja te falei com vc sinto tudo mais leve, estar ao seu lado me traz uma paz enorme que não consigo em nenhuma outra pessoa. Mesmo nos dias mais corridos ou cansativos, só de falar com você ou lembrar do seu jeito o meu humor já muda por completo.
+            </p>
+            <p>
+              Quero poder te fazer mais feliz todos os dias do ano, mas hoje só quero te agradecer por ser quem você é, essa menina com tanto amor e felicidade que transborda, linda por dentro e por fora carinhosa.. bom se eu escrever tudo que você é esse texto aqui n vai ter fim kk. Cada detalhe seu, cada risada, cada conversa boba e cada momento nosso tem um lugar especial que não dá pra explicar direito.
+            </p>
+            <p>
+              Que vc realize todos seu sonhos e objetivos, espero que seja cheio de conquistas, momentos felizes, risadas, e muito amor.. isso eu prometo nunca deixar te faltar assim como com vc nunca me faltou, feliz aniversário meu amorzao. Te amo para sempre!
+            </p>
+          </div>
         </section>
 
         <!-- PERGUNTA FINAL COM BOTÃO NÃO QUE FOGE -->
