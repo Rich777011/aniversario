@@ -151,12 +151,12 @@
     }
 
     /* ==========================================
-       CORDINHA COM SNOOPY DE PONTA-CABEÇA DENTRO DO SACO VERMELHO
+       CORDINHA NO CANTO SUPERIOR DIREITO
        ========================================== */
     #rope-widget {
       position: fixed;
       top: 0;
-      right: 12px;
+      right: 16px;
       z-index: 99999;
       display: none;
       flex-direction: column;
@@ -166,8 +166,8 @@
     }
 
     .rope-top-cap {
-      width: 22px;
-      height: 11px;
+      width: 24px;
+      height: 12px;
       background: #b91c1c;
       border: 2px solid #fca5a5;
       border-top: none;
@@ -176,8 +176,8 @@
     }
 
     .rope-line {
-      width: 6px;
-      height: 75px;
+      width: 7px;
+      height: 85px;
       background: repeating-linear-gradient(
         180deg,
         #ef4444 0px,
@@ -190,93 +190,36 @@
       box-shadow: 2px 0 8px rgba(0, 0, 0, 0.6);
     }
 
-    .snoopy-knob {
-      width: 84px;
-      height: 108px;
-      margin-top: -4px;
+    .rope-knob {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff4d61, #990b1d);
+      border: 3px solid #ffe4e8;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7), 0 0 18px rgba(239, 68, 68, 0.65);
       cursor: grab;
-      position: relative;
-      transform-origin: top center;
-      animation: snoopySwing 2.6s ease-in-out infinite;
-      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.8));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-top: -2px;
     }
 
-    .snoopy-knob:active {
+    .rope-knob:active {
       cursor: grabbing;
-      animation: none;
-      transform: scale(1.05);
-    }
-
-    .snoopy-photo-wrap {
-      position: relative;
-      width: 74px;
-      height: 92px;
-      margin: 8px auto 0;
-      border-radius: 26px 26px 18px 18px;
-      overflow: hidden;
-      background: #ffffff;
-      border: 2px solid rgba(255, 117, 134, 0.65);
-      z-index: 1;
-    }
-
-    .snoopy-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 62%;
-      display: block;
-      pointer-events: none;
-    }
-
-    /* Saco vermelho de ponta-cabeça: cobre o corpo lá em cima e deixa a cabeça e o passarinho livres embaixo */
-    .red-sack-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: linear-gradient(180deg, #c8142b 0%, #a30c20 55%, #750514 100%);
-      clip-path: polygon(
-        18% 0%,
-        82% 0%,
-        98% 48%,
-        76% 52%,
-        66% 42%,
-        34% 42%,
-        24% 52%,
-        2% 48%
-      );
-      border-radius: 24px 24px 10px 10px;
-      box-shadow: inset 0 -4px 10px rgba(0, 0, 0, 0.45);
-    }
-
-    /* Amarradinho / borda do saco vermelho invertido onde sai a cabeça e o passarinho */
-    .red-sack-tie {
-      position: absolute;
-      top: 44px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 54px;
-      height: 8px;
-      background: linear-gradient(90deg, #8f081a, #ff5c70, #8f081a);
-      border: 1.5px solid #ffd6dc;
-      border-radius: 999px;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    @keyframes snoopySwing {
-      0%, 100% { transform: rotate(-4deg); }
-      50% { transform: rotate(4deg); }
+      transform: scale(1.08);
     }
 
     .rope-label {
-      margin-top: 6px;
+      margin-top: 8px;
       background: #2b070e;
       border: 1px solid #ff4d61;
       color: #ffe4e8;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
@@ -300,7 +243,7 @@
     .container {
       max-width: 680px;
       margin: 0 auto;
-      padding: 56px 96px 48px 20px;
+      padding: 56px 68px 48px 20px;
     }
 
     .hero-letter {
@@ -757,19 +700,11 @@
     </div>
   </section>
 
-  <!-- CORDINHA COM SNOOPY DE PONTA-CABEÇA DENTRO DO SACO VERMELHO -->
-  <div id="rope-widget" aria-label="Puxe o Snoopy na corda para subir a página">
+  <!-- CORDINHA DE ROLAGEM NO CANTO SUPERIOR DIREITO -->
+  <div id="rope-widget" aria-label="Puxe a corda para subir a página">
     <div class="rope-top-cap"></div>
     <div class="rope-line" id="rope-line"></div>
-
-    <div class="snoopy-knob" id="rope-knob" title="Puxe para baixo para subir a tela">
-      <div class="snoopy-photo-wrap">
-        <img src="snoopy natalino.png" alt="Snoopy natalino de ponta-cabeça saindo do saco vermelho" />
-      </div>
-      <div class="red-sack-overlay"></div>
-      <div class="red-sack-tie"></div>
-    </div>
-
+    <div class="rope-knob" id="rope-knob" title="Arraste para baixo para subir a tela">↕</div>
     <div class="rope-label" id="rope-label">Puxe ↓</div>
   </div>
 
@@ -918,21 +853,21 @@
     });
 
     // ==========================================
-    // 3. CORDINHA COM SNOOPY PARA SUBIR/DESCER A TELA
+    // 3. CORDINHA NO CANTO DIREITO PARA SUBIR/DESCER A TELA
     // ==========================================
     const ropeLine = document.getElementById("rope-line");
     const ropeKnob = document.getElementById("rope-knob");
     const ropeLabel = document.getElementById("rope-label");
     const scrollContent = document.getElementById("scroll-content");
 
-    const MIN_LINE = 75;
+    const MIN_LINE = 85;
     let currentLine = MIN_LINE;
     let dragging = false;
     let dragStartY = 0;
     let dragStartLine = MIN_LINE;
 
     function getMaxLine() {
-      return Math.max(220, window.innerHeight - 185);
+      return Math.max(240, window.innerHeight - 135);
     }
 
     function applyRopeScroll() {
