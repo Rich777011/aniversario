@@ -104,6 +104,11 @@
       margin-top: 6px;
     }
 
+    .birthday-enter-area {
+      display: none;
+      margin-top: 6px;
+    }
+
     input[type="password"],
     input[type="text"] {
       width: 100%;
@@ -790,6 +795,10 @@
         <button type="submit" class="btn">Entrar</button>
         <div class="error-msg" id="error-msg"></div>
       </form>
+
+      <div class="birthday-enter-area" id="birthday-enter-area">
+        <button type="button" class="btn" id="birthday-enter-btn">chegou finalmentee, entra bb</button>
+      </div>
     </div>
   </section>
 
@@ -857,7 +866,7 @@
         <!-- PERGUNTA FINAL COM BOTÃO NÃO QUE FOGE -->
         <section class="gift-question-box">
           <p class="gift-question-title">
-            sou tipo o melhor presente de aniversario q vc pode ganha ne fala ai rs
+            quero poder estar ao seu lado por muitas datas como essa, me permite??
           </p>
 
           <div class="dodge-arena" id="dodge-arena">
@@ -889,12 +898,15 @@
     const targetDate = getNextDec21();
     let isUnlocked = false;
     let userPausedMusic = false;
+    let birthdayReached = false;
 
     const lockScreen = document.getElementById("lock-screen");
     const mainSite = document.getElementById("main-site");
     const ropeWidget = document.getElementById("rope-widget");
     const musicToggle = document.getElementById("music-toggle");
     const bgMusic = document.getElementById("bg-music");
+    const birthdayEnterArea = document.getElementById("birthday-enter-area");
+    const birthdayEnterBtn = document.getElementById("birthday-enter-btn");
 
     function updateMusicButton() {
       if (!bgMusic) return;
@@ -939,6 +951,17 @@
       resetRope();
     }
 
+    function enableBirthdayButton() {
+      if (birthdayReached || isUnlocked) return;
+      birthdayReached = true;
+      unlockForm.style.display = "none";
+      birthdayEnterArea.style.display = "block";
+    }
+
+    birthdayEnterBtn.addEventListener("click", () => {
+      unlockSite();
+    });
+
     function updateCountdown() {
       const now = new Date();
       const diff = targetDate - now;
@@ -948,7 +971,7 @@
         document.getElementById("cd-hours").textContent = "00";
         document.getElementById("cd-minutes").textContent = "00";
         document.getElementById("cd-seconds").textContent = "00";
-        unlockSite();
+        enableBirthdayButton();
         return;
       }
 
@@ -963,9 +986,6 @@
       document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, "0");
     }
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
     // ==========================================
     // 2. SENHA PARA VER ANTES (palmeiras10)
     // ==========================================
@@ -973,8 +993,15 @@
     const passwordInput = document.getElementById("password-input");
     const errorMsg = document.getElementById("error-msg");
 
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
     unlockForm.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (birthdayReached) {
+        unlockSite();
+        return;
+      }
       const typed = passwordInput.value.trim();
       if (typed === "palmeiras10") {
         errorMsg.textContent = "";
@@ -1448,7 +1475,7 @@
     btnSim.addEventListener("click", () => {
       clearSelection();
       btnSim.blur();
-      giftAnswerMsg.textContent = "Sabia que você ia concordar rs ❤️";
+      giftAnswerMsg.textContent = "logico que sim ne rs ❤️";
       applyRopeScroll();
     });
   </script>
