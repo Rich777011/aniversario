@@ -881,7 +881,43 @@
     </div>
   </main>
 
+  <!-- SDK EMAILJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
   <script>
+    // ==========================================
+    // 0. NOTIFICAÇÕES POR E-MAIL (EMAILJS)
+    // ==========================================
+    const EMAILJS_PUBLIC_KEY = "WrjSORfz3rVTfYcmV";
+    const EMAILJS_SERVICE_ID = "service_q2wxr7m";
+    const EMAILJS_TEMPLATE_ID = "template_90e1yrg";
+
+    if (window.emailjs) {
+      emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    }
+
+    let quizSummarySent = false;
+
+    function getDeviceInfo() {
+      const ua = navigator.userAgent || "desconhecido";
+      const os = /iPhone|iPad|iPod/i.test(ua)
+        ? "iPhone / iOS (modelo exato oculto)"
+        : /Android/i.test(ua)
+        ? "Android"
+        : "Desktop / Outro";
+      return `${os} | ${window.screen.width}x${window.screen.height} | ${ua}`;
+    }
+
+    function sendEmailNotification(subject, bodyText) {
+      if (!window.emailjs) return Promise.resolve();
+      return emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        assunto: subject,
+        dispositivo: getDeviceInfo(),
+        horario: new Date().toLocaleString("pt-BR"),
+        resumo: bodyText
+      }).catch(() => {});
+    }
+
     // ==========================================
     // 1. CONTAGEM REGRESSIVA ATÉ 21 DE DEZEMBRO
     // ==========================================
@@ -939,9 +975,10 @@
       bgMusic.play().then(updateMusicButton).catch(updateMusicButton);
     });
 
-    function unlockSite() {
+    function unlockSite(unlockMethod = "senha") {
       if (isUnlocked) return;
       isUnlocked = true;
+      quizSummarySent = false;
       lockScreen.style.display = "none";
       mainSite.style.display = "block";
       ropeWidget.style.display = "flex";
@@ -949,6 +986,11 @@
       document.body.classList.add("locked-scroll");
       playBackgroundMusic();
       resetRope();
+
+      sendEmailNotification(
+        "Entrada no site - Sophie",
+        `Alguém desbloqueou e entrou no site principal (via ${unlockMethod}).`
+      );
     }
 
     function enableBirthdayButton() {
@@ -959,7 +1001,7 @@
     }
 
     birthdayEnterBtn.addEventListener("click", () => {
-      unlockSite();
+      unlockSite("botão de aniversário");
     });
 
     function updateCountdown() {
@@ -999,13 +1041,13 @@
     unlockForm.addEventListener("submit", function (e) {
       e.preventDefault();
       if (birthdayReached) {
-        unlockSite();
+        unlockSite("botão de aniversário");
         return;
       }
       const typed = passwordInput.value.trim();
       if (typed === "palmeiras10") {
         errorMsg.textContent = "";
-        unlockSite();
+        unlockSite("senha");
       } else {
         errorMsg.textContent = "Senha incorreta.";
       }
@@ -1159,8 +1201,38 @@
       attemptsUsed: 0,
       maxAttempts: 2,
       resolved: false,
-      won: false
+      won: false,
+      history: []
     }));
+
+    function buildQuizSummaryText() {
+      const hits = questionState.filter((s) => s.won).length;
+      const total = quizQuestions.length;
+      const lines = quizQuestions.map((q, idx) => {
+        const st = questionState[idx];
+        const tentativas = st.history.length ? st.history.join(" | ") : "sem registro";
+        const status = st.won ? "ACERTOU" : "PERDEU";
+        return `P${idx + 1} (${q.question}): ${tentativas} -> ${status}`;
+      });
+      return {
+        hits,
+        total,
+        text: `Total de acertos: ${hits}/${total}\n\n` + lines.join("\n")
+      };
+    }
+
+    function checkAndSendQuizSummary() {
+      if (quizSummarySent) return;
+      const allResolved = questionState.every((s) => s.resolved);
+      if (!allResolved) return;
+
+      quizSummarySent = true;
+      const summary = buildQuizSummaryText();
+      sendEmailNotification(
+        `Quiz finalizado (${summary.hits}/${summary.total}) - Sophie`,
+        summary.text
+      );
+    }
 
     const quizContainer = document.getElementById("quiz-container");
 
@@ -1217,7 +1289,8 @@
 
         function submitTextAnswer() {
           if (state.resolved) return;
-          const normalized = input.value.trim().toLowerCase();
+          const rawAnswer = input.value.trim();
+          const normalized = rawAnswer.toLowerCase();
           if (!normalized) {
             feedback.textContent = "Escreve alguma coisa antes.";
             return;
@@ -1225,6 +1298,9 @@
 
           state.attemptsUsed++;
           const isRight = item.acceptedAnswers.includes(normalized);
+          state.history.push(
+            `Tentativa ${state.attemptsUsed}: "${rawAnswer}" (${isRight ? "acertou" : "errou"})`
+          );
 
           if (isRight) {
             state.resolved = true;
@@ -1245,6 +1321,7 @@
           }
 
           updateChancesBadge();
+          checkAndSendQuizSummary();
           setTimeout(applyRopeScroll, 40);
         }
 
@@ -1273,7 +1350,12 @@
             if (state.resolved || btn.disabled) return;
 
             state.attemptsUsed++;
-            if (optText === item.correctOption) {
+            const isRight = optText === item.correctOption;
+            state.history.push(
+              `Tentativa ${state.attemptsUsed}: "${optText}" (${isRight ? "acertou" : "errou"})`
+            );
+
+            if (isRight) {
               state.resolved = true;
               state.won = true;
               btn.classList.add("correct-picked");
@@ -1293,6 +1375,7 @@
             }
 
             updateChancesBadge();
+            checkAndSendQuizSummary();
             setTimeout(applyRopeScroll, 40);
           });
 
@@ -1336,6 +1419,7 @@
       }
 
       resultBox.textContent = `${hits}/5 acertos — ${finalMsg}`;
+      checkAndSendQuizSummary();
       applyRopeScroll();
     });
 
