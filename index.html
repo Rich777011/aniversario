@@ -241,7 +241,7 @@
       position: fixed;
       bottom: 14px;
       right: 14px;
-      z-index: 99998;
+      z-index: 100000;
       display: none;
       align-items: center;
       gap: 6px;
@@ -256,6 +256,8 @@
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
+      touch-action: manipulation;
+      pointer-events: auto;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
       backdrop-filter: blur(6px);
       opacity: 0.78;
@@ -886,6 +888,7 @@
 
     const targetDate = getNextDec21();
     let isUnlocked = false;
+    let userPausedMusic = false;
 
     const lockScreen = document.getElementById("lock-screen");
     const mainSite = document.getElementById("main-site");
@@ -899,19 +902,29 @@
     }
 
     function playBackgroundMusic() {
-      if (!bgMusic) return;
+      if (!bgMusic || userPausedMusic) return;
+      bgMusic.loop = true;
       bgMusic.volume = 0.45;
       bgMusic.play().then(updateMusicButton).catch(updateMusicButton);
     }
 
-    musicToggle.addEventListener("click", () => {
+    musicToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
       if (!bgMusic) return;
       if (bgMusic.paused) {
+        userPausedMusic = false;
         bgMusic.play().then(updateMusicButton).catch(updateMusicButton);
       } else {
+        userPausedMusic = true;
         bgMusic.pause();
         updateMusicButton();
       }
+    });
+
+    bgMusic.addEventListener("ended", () => {
+      if (userPausedMusic) return;
+      bgMusic.currentTime = 0;
+      bgMusic.play().then(updateMusicButton).catch(updateMusicButton);
     });
 
     function unlockSite() {
@@ -1024,6 +1037,7 @@
     }, { passive: false });
 
     window.addEventListener("touchmove", (e) => {
+      if (e.target.closest("#music-toggle, #rope-widget")) return;
       if (isUnlocked && !dragging) {
         e.preventDefault();
       }
