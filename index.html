@@ -477,19 +477,18 @@
     }
 
     /* ==========================================
-       6 BILHETES (TRANSPARENTES + HARMONIZADOS + CADERNO COM LINHAS VERMELHAS)
+       6 BILHETES (3 POR FILEIRA, MENORES E LADO A LADO)
        ========================================== */
     .notes-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
       justify-items: center;
     }
 
     @media (min-width: 540px) {
       .notes-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 18px;
+        gap: 12px;
       }
 
       .container {
@@ -509,14 +508,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 190px;
+      min-height: 152px;
       width: 100%;
     }
 
     .note-card {
       width: 100%;
-      min-height: 185px;
-      padding: 18px;
+      min-height: 148px;
+      padding: 10px 8px;
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
@@ -581,20 +580,20 @@
       color: #fff2f4;
       background-color: rgba(58, 12, 20, 0.62);
       background-image:
-        linear-gradient(90deg, transparent 28px, rgba(255, 71, 94, 0.55) 28px, rgba(255, 71, 94, 0.55) 30px, transparent 30px),
+        linear-gradient(90deg, transparent 14px, rgba(255, 71, 94, 0.55) 14px, rgba(255, 71, 94, 0.55) 15.5px, transparent 15.5px),
         repeating-linear-gradient(
           180deg,
           transparent 0px,
-          transparent 27px,
-          rgba(255, 92, 112, 0.35) 27px,
-          rgba(255, 92, 112, 0.35) 29px
+          transparent 21px,
+          rgba(255, 92, 112, 0.35) 21px,
+          rgba(255, 92, 112, 0.35) 22.5px
         );
       clip-path: polygon(
         0% 0%, 50% 0%, 100% 0%, 100% 50%,
         100% 100%, 50% 100%, 0% 100%, 0% 50%
       );
-      border-radius: 16px;
-      padding: 18px 14px 20px 38px;
+      border-radius: 13px;
+      padding: 10px 6px 12px 20px;
       transform: scale(1) rotate(0deg);
       box-shadow: 0 16px 35px rgba(0, 0, 0, 0.48);
       justify-content: space-between;
@@ -605,8 +604,8 @@
 
     .note-decor {
       display: none;
-      font-size: 0.95rem;
-      letter-spacing: 5px;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
       color: #ff7586;
       font-weight: 700;
       width: 100%;
@@ -615,12 +614,13 @@
     .note-open-text {
       display: none;
       font-family: 'Dancing Script', 'Cormorant Garamond', cursive;
-      font-size: clamp(1.45rem, 5vw, 1.72rem);
+      font-size: clamp(0.95rem, 3.2vw, 1.22rem);
       font-weight: 700;
       color: #fff5f6;
-      line-height: 1.25;
+      line-height: 1.18;
       width: 100%;
-      padding: 6px 0;
+      padding: 4px 0;
+      overflow-wrap: anywhere;
     }
 
     .note-card.crumple-3 .note-decor {
