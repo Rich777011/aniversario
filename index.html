@@ -29,7 +29,7 @@
       touch-action: none;
     }
 
-    /* TELA INICIAL: CONTAGEM REGRESSIVA ATÉ 21 DE DEZEMBRO + SENHA */
+    /* TELA INICIAL: LIBERADA PARA 21 DE DEZEMBRO */
     #lock-screen {
       min-height: 100vh;
       display: flex;
@@ -97,15 +97,8 @@
       margin-top: 2px;
     }
 
-    .password-area {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 6px;
-    }
-
     .birthday-enter-area {
-      display: none;
+      display: block;
       margin-top: 6px;
     }
 
@@ -148,13 +141,6 @@
 
     .btn:active {
       transform: scale(0.98);
-    }
-
-    .error-msg {
-      min-height: 20px;
-      font-size: 0.86rem;
-      color: #ff5c70;
-      margin-top: 4px;
     }
 
     /* ==========================================
@@ -287,7 +273,6 @@
       padding-bottom: 140px;
     }
 
-    /* Centralizado simetricamente na tela do celular */
     .container {
       width: 100%;
       max-width: 640px;
@@ -580,7 +565,6 @@
       box-shadow: 0 10px 18px rgba(0, 0, 0, 0.38);
     }
 
-    /* ESTÁGIO 3: FOLHA DE CADERNO TRANSPARENTE COM LINHAS VERMELHAS (SÓ RESPIRO EM CIMA E EMBAIXO) */
     .note-card.crumple-3 {
       color: #fff2f4;
       background-color: rgba(58, 12, 20, 0.62);
@@ -647,7 +631,7 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    /* SEGUNDO TEXTO FINAL (MAIOR E MAIS CONFORTÁVEL DE LER) */
+    /* SEGUNDO TEXTO FINAL */
     .final-letter {
       width: 100%;
       background: #24070c;
@@ -763,18 +747,18 @@
 </head>
 <body>
 
-  <!-- ÁUDIO DE FUNDO (coloque o arquivo na mesma pasta do index.html) -->
+  <!-- ÁUDIO DE FUNDO -->
   <audio id="bg-music" src="preciso-dizer-que-te-amo.mp3" loop preload="auto"></audio>
 
-  <!-- TELA INICIAL: CONTAGEM REGRESSIVA ATÉ 21 DE DEZEMBRO + SENHA -->
+  <!-- TELA INICIAL: LIBERADA EM 000 -->
   <section id="lock-screen">
     <div class="lock-box">
       <div class="lock-label">Contagem Regressiva • 21 de Dezembro</div>
-      <h1 class="lock-title">falta pouco para seu dia amorzaoo</h1>
+      <h1 class="lock-title">chegou seu dia amorzaoo</h1>
 
       <div class="countdown" aria-label="Contagem regressiva até 21 de dezembro">
         <div class="cd-item">
-          <div class="cd-num" id="cd-days">00</div>
+          <div class="cd-num" id="cd-days">000</div>
           <div class="cd-text">Dias</div>
         </div>
         <div class="cd-item">
@@ -791,19 +775,8 @@
         </div>
       </div>
 
-      <form class="password-area" id="unlock-form">
-        <input
-          type="password"
-          id="password-input"
-          placeholder="digite a senha"
-          autocomplete="off"
-        />
-        <button type="submit" class="btn">Entrar</button>
-        <div class="error-msg" id="error-msg"></div>
-      </form>
-
       <div class="birthday-enter-area" id="birthday-enter-area">
-        <button type="button" class="btn" id="birthday-enter-btn">chegou finalmentee, entra bb</button>
+        <button type="button" class="btn" id="birthday-enter-btn">Entrar</button>
       </div>
     </div>
   </section>
@@ -928,29 +901,16 @@
     }
 
     // ==========================================
-    // 1. CONTAGEM REGRESSIVA ATÉ 21 DE DEZEMBRO
+    // 1. CONTAGEM ZERADA + ENTRADA DIRETA
     // ==========================================
-    function getNextDec21() {
-      const now = new Date();
-      let year = now.getFullYear();
-      let target = new Date(year, 11, 21, 0, 0, 0, 0);
-      if (now >= target) {
-        target = new Date(year + 1, 11, 21, 0, 0, 0, 0);
-      }
-      return target;
-    }
-
-    const targetDate = getNextDec21();
     let isUnlocked = false;
     let userPausedMusic = false;
-    let birthdayReached = false;
 
     const lockScreen = document.getElementById("lock-screen");
     const mainSite = document.getElementById("main-site");
     const ropeWidget = document.getElementById("rope-widget");
     const musicToggle = document.getElementById("music-toggle");
     const bgMusic = document.getElementById("bg-music");
-    const birthdayEnterArea = document.getElementById("birthday-enter-area");
     const birthdayEnterBtn = document.getElementById("birthday-enter-btn");
 
     function updateMusicButton() {
@@ -984,7 +944,7 @@
       bgMusic.play().then(updateMusicButton).catch(updateMusicButton);
     });
 
-    function unlockSite(unlockMethod = "senha") {
+    function unlockSite(unlockMethod = "botão direto") {
       if (isUnlocked) return;
       isUnlocked = true;
       quizSummarySent = false;
@@ -998,72 +958,25 @@
 
       sendEmailNotification(
         "Entrada no site - Sophie",
-        `Alguém desbloqueou e entrou no site principal (via ${unlockMethod}).`
+        `Alguém entrou no site principal (via ${unlockMethod}).`
       );
     }
 
-    function enableBirthdayButton() {
-      if (birthdayReached || isUnlocked) return;
-      birthdayReached = true;
-      unlockForm.style.display = "none";
-      birthdayEnterArea.style.display = "block";
+    function renderZeroCountdown() {
+      document.getElementById("cd-days").textContent = "000";
+      document.getElementById("cd-hours").textContent = "00";
+      document.getElementById("cd-minutes").textContent = "00";
+      document.getElementById("cd-seconds").textContent = "00";
     }
+
+    renderZeroCountdown();
 
     birthdayEnterBtn.addEventListener("click", () => {
       unlockSite("botão de aniversário");
     });
 
-    function updateCountdown() {
-      const now = new Date();
-      const diff = targetDate - now;
-
-      if (diff <= 0) {
-        document.getElementById("cd-days").textContent = "00";
-        document.getElementById("cd-hours").textContent = "00";
-        document.getElementById("cd-minutes").textContent = "00";
-        document.getElementById("cd-seconds").textContent = "00";
-        enableBirthdayButton();
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
-
-      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
-      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, "0");
-      document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, "0");
-    }
-
     // ==========================================
-    // 2. SENHA PARA VER ANTES (palmeiras10)
-    // ==========================================
-    const unlockForm = document.getElementById("unlock-form");
-    const passwordInput = document.getElementById("password-input");
-    const errorMsg = document.getElementById("error-msg");
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    unlockForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (birthdayReached) {
-        unlockSite("botão de aniversário");
-        return;
-      }
-      const typed = passwordInput.value.trim();
-      if (typed === "palmeiras10") {
-        errorMsg.textContent = "";
-        unlockSite("senha");
-      } else {
-        errorMsg.textContent = "Senha incorreta.";
-      }
-    });
-
-    // ==========================================
-    // 3. CORDINHA NO CANTO DIREITO PARA SUBIR/DESCER A TELA
+    // 2. CORDINHA NO CANTO DIREITO PARA SUBIR/DESCER A TELA
     // ==========================================
     const ropeLine = document.getElementById("rope-line");
     const ropeKnob = document.getElementById("rope-knob");
@@ -1172,7 +1085,7 @@
     });
 
     // ==========================================
-    // 4. QUIZ DE 5 PERGUNTAS (2 CHANCES CADA)
+    // 3. QUIZ DE 5 PERGUNTAS (2 CHANCES CADA)
     // ==========================================
     const quizQuestions = [
       {
@@ -1433,39 +1346,15 @@
     });
 
     // ==========================================
-    // 5. 6 BILHETES (3 TOQUES PARA DESAMASSAR, SEM TEXTO AMASSADO)
+    // 4. 6 BILHETES (3 TOQUES PARA DESAMASSAR)
     // ==========================================
     const notesData = [
-      {
-        text: "amo quando você manda audio cantando",
-        topDecor: "· · ·",
-        bottomDecor: "· · ·"
-      },
-      {
-        text: "amo quando você me da abraços demorados",
-        topDecor: "· · ·",
-        bottomDecor: "· · ·"
-      },
-      {
-        text: "amo quando você me manda foto aleatória",
-        topDecor: "· · ·",
-        bottomDecor: "· · ·"
-      },
-      {
-        text: "amo quando você diz que lembrou de mim em coisas da sua rotina",
-        topDecor: "· · ·",
-        bottomDecor: "· · ·"
-      },
-      {
-        text: "amo quando você ri alto",
-        topDecor: "· · ·",
-        bottomDecor: "· · ·"
-      },
-      {
-        text: "amo quando você fala outra língua rs",
-        topDecor: "· · ·",
-        bottomDecor: "· · ·"
-      }
+      { text: "amo quando você manda audio cantando", topDecor: "· · ·", bottomDecor: "· · ·" },
+      { text: "amo quando você me da abraços demorados", topDecor: "· · ·", bottomDecor: "· · ·" },
+      { text: "amo quando você me manda foto aleatória", topDecor: "· · ·", bottomDecor: "· · ·" },
+      { text: "amo quando você diz que lembrou de mim em coisas da sua rotina", topDecor: "· · ·", bottomDecor: "· · ·" },
+      { text: "amo quando você ri alto", topDecor: "· · ·", bottomDecor: "· · ·" },
+      { text: "amo quando você fala outra língua rs", topDecor: "· · ·", bottomDecor: "· · ·" }
     ];
 
     const notesGrid = document.getElementById("notes-grid");
@@ -1505,11 +1394,7 @@
       }
 
       function handleTap() {
-        if (stage < 3) {
-          stage++;
-        } else {
-          stage = 0;
-        }
+        stage = stage < 3 ? stage + 1 : 0;
         updateNoteVisual();
       }
 
@@ -1526,7 +1411,7 @@
     });
 
     // ==========================================
-    // 6. BOTÃO "NÃO" QUE MUDA DE LUGAR ALEATORIAMENTE
+    // 5. BOTÃO "NÃO" QUE MUDA DE LUGAR ALEATORIAMENTE
     // ==========================================
     const dodgeArena = document.getElementById("dodge-arena");
     const btnSim = document.getElementById("btn-sim");
